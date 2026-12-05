@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今日热榜快览</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2435'/%3E%3Cpath d='M9 20c3 2 11 2 14 0M11 15c2 1.5 8 1.5 10 0M13 10c1.5 1 5 1 6.5 0' stroke='%23f59e0b' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#1d2435; --sub:#5b6472; --line:#e6e8ee;
+  --blue:#2563eb; --purple:#7c3aed; --green:#059669; --orange:#ea580c; --red:#e6162d;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.5}
+.wrap{max-width:1320px;margin:0 auto;padding:0 16px 40px}
+
+/* 头部 */
+header{background:var(--ink);color:#fff;padding:14px 0 12px}
+.hd-inner{max-width:1320px;margin:0 auto;padding:0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+h1{font-size:19px;font-weight:800}
+h1 .dot{color:#f59e0b}
+.tag{font-size:11px;background:rgba(255,255,255,.14);padding:2px 9px;border-radius:12px}
+.meta{font-size:11.5px;color:rgba(255,255,255,.72)}
+.meta b{color:#fff}
+
+/* 导航 */
+nav{position:sticky;top:0;z-index:50;background:rgba(246,247,249,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:7px 0}
+.nav-inner{max-width:1320px;margin:0 auto;padding:0 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.nav-btn{border:1px solid var(--line);background:#fff;color:var(--sub);padding:4px 13px;border-radius:15px;font-size:12px;cursor:pointer;font-family:inherit;font-weight:500}
+.nav-btn.active{color:#fff;border-color:transparent}
+.nav-btn[data-cat=""].active{background:#1d2435}
+.nav-btn[data-cat="全网热搜"].active{background:var(--blue)}
+.nav-btn[data-cat="视频热榜"].active{background:var(--red)}
+.nav-btn[data-cat="公众号热文"].active{background:#059669}
+.nav-btn[data-cat="科技与AI"].active{background:var(--purple)}
+.nav-btn[data-cat="医药健康"].active{background:#0e8f6a}
+.nav-btn[data-cat="技术社区"].active{background:var(--orange)}
+.nav-note{margin-left:auto;font-size:11px;color:var(--sub)}
+
+/* 分类区 */
+.cat-block{margin-top:18px}
+.cat-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.cat-bar{width:4px;height:16px;border-radius:2px}
+.cat-name{font-size:16px;font-weight:800}
+.cat-count{font-size:11px;color:var(--sub)}
+.cat-blue .cat-bar{background:var(--blue)}
+.cat-red .cat-bar{background:var(--red)}
+.cat-green .cat-bar{background:#059669}
+.cat-purple .cat-bar{background:var(--purple)}
+.cat-teal .cat-bar{background:#0e8f6a}
+.cat-orange .cat-bar{background:var(--orange)}
+
+/* 来源卡片 - 紧凑 */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid.cols-2{grid-template-columns:repeat(2,1fr)}
+.grid.cols-1{grid-template-columns:1fr}
+.src-card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.src-head{display:flex;align-items:center;gap:7px;padding:8px 12px 7px;border-bottom:1px solid var(--line)}
+.src-ico{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex:none}
+.src-name{font-size:13.5px;font-weight:700}
+.src-link{margin-left:auto;font-size:11px;color:var(--sub);text-decoration:none;background:#eef1f7;border-radius:4px;padding:1px 6px;flex:none}
+.src-link:hover{color:#2563eb;background:#e3e8f3}
+.row{display:flex;gap:8px;padding:6px 12px;border-bottom:1px solid #f0f1f5;align-items:flex-start}
+.row:last-child{border-bottom:none}
+.row:hover{background:#fafbfc}
+.rk{flex:none;width:18px;height:18px;border-radius:5px;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#fff;margin-top:2px}
+.rk-1{background:#f59e0b}.rk-2{background:#94a3b8}.rk-3{background:#c97b4a}.rk-n{background:#e3e7ef;color:#5b6472}
+.rk-body{flex:1;min-width:0}
+.rk-top{display:flex;align-items:flex-start;gap:6px}
+.rk-title{font-size:13px;font-weight:400;line-height:1.4;cursor:pointer;word-break:break-word;color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+.rk-title:hover{color:#2563eb;text-decoration:underline}
+.rk-heat{flex:none;font-size:10.5px;color:var(--sub);white-space:nowrap;background:#eef1f7;border-radius:4px;padding:0 5px}
+
+/* 历史数据 */
+.hist-bar{display:flex;align-items:center;gap:14px;margin-top:22px;padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+.hist-tag{flex:none;color:var(--sub)}
+.hist-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hist-link{color:var(--sub);text-decoration:none;padding:2px 10px;border:1px solid var(--line);border-radius:12px;white-space:nowrap}
+.hist-link:hover{color:#2563eb;border-color:#2563eb}
+.hist-link.cur{color:#fff;background:#2563eb;border-color:#2563eb}
+/* 脚注 */
+footer{margin-top:24px;padding:14px 16px 0;border-top:1px solid var(--line);font-size:11px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+.to-top{margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--sub);padding:4px 12px;border-radius:14px;font-size:11px;cursor:pointer;font-family:inherit}
+.to-top:hover{color:var(--ink)}
+
+@media (max-width:1080px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd-inner">
+    <h1>今日热榜<span class="dot">快览</span></h1>
+    <span class="tag">AI 摘要</span>
+    <span class="meta">抓取 <b id="fetch-time">--</b> · 9 源 · 每日 15:00 更新</span>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner" id="nav"></div>
+</nav>
+
+<main class="wrap" id="app"></main>
+
+<div class="hist-bar"><span class="hist-tag">历史数据</span><div class="hist-links"><a class="hist-link" href="history/2026-11-21.html">2026-11-21</a><a class="hist-link" href="history/2026-11-22.html">2026-11-22</a><a class="hist-link" href="history/2026-11-23.html">2026-11-23</a><a class="hist-link" href="history/2026-11-24.html">2026-11-24</a><a class="hist-link" href="history/2026-11-25.html">2026-11-25</a><a class="hist-link" href="history/2026-11-26.html">2026-11-26</a><a class="hist-link" href="history/2026-11-27.html">2026-11-27</a><a class="hist-link" href="history/2026-11-28.html">2026-11-28</a><a class="hist-link" href="history/2026-11-29.html">2026-11-29</a><a class="hist-link" href="history/2026-11-30.html">2026-11-30</a><a class="hist-link" href="history/2026-12-01.html">2026-12-01</a><a class="hist-link" href="history/2026-12-02.html">2026-12-02</a><a class="hist-link" href="history/2026-12-04.html">2026-12-04</a><a class="hist-link" href="history/2026-12-05.html">2026-12-05</a><a class="hist-link" href="history/2026-12-06.html" class="hist-link cur"">2026-12-06</a></div></div>
+<footer>
+  <span>数据来自各平台公开榜单，版权归原平台所有；点击标题可在新标签页打开原文，仅供参考。</span>
+  <button class="to-top" id="to-top">回到顶部</button>
+</footer>
+
+<script>
+const FETCH_TIME = "2026-12-06 05:41";
+
+const DATA = [
+{ cat:"全网热搜", items:[
+  { name:"微博热搜", color:"#e6162d", icon:"微", src:"https://s.weibo.com/top/summary", rows:[
+    {t:"跟妈妈同住一个月听见衰老", u:"https://s.weibo.com/weibo?q=%E8%B7%9F%E5%A6%88%E5%A6%88%E5%90%8C%E4%BD%8F%E4%B8%80%E4%B8%AA%E6%9C%88%E5%90%AC%E8%A7%81%E8%A1%B0%E8%80%81", h:"20万"},
+    {t:"青稚粉丝质疑天霸假赛", u:"https://s.weibo.com/weibo?q=%E9%9D%92%E7%A8%9A%E7%B2%89%E4%B8%9D%E8%B4%A8%E7%96%91%E5%A4%A9%E9%9C%B8%E5%81%87%E8%B5%9B", h:"10万"},
+    {t:"高铁时速400公里时代要来了", u:"https://s.weibo.com/weibo?q=%E9%AB%98%E9%93%81%E6%97%B6%E9%80%9F400%E5%85%AC%E9%87%8C%E6%97%B6%E4%BB%A3%E8%A6%81%E6%9D%A5%E4%BA%86", h:"10万"},
+    {t:"王楚然尖叫之夜内场最忙的人", u:"https://s.weibo.com/weibo?q=%E7%8E%8B%E6%A5%9A%E7%84%B6%E5%B0%96%E5%8F%AB%E4%B9%8B%E5%A4%9C%E5%86%85%E5%9C%BA%E6%9C%80%E5%BF%99%E7%9A%84%E4%BA%BA", h:"10万"},
+    {t:"沈腾站起来帮成毅解围", u:"https://s.weibo.com/weibo?q=%E6%B2%88%E8%85%BE%E7%AB%99%E8%B5%B7%E6%9D%A5%E5%B8%AE%E6%88%90%E6%AF%85%E8%A7%A3%E5%9B%B4", h:"10万"},
+    {t:"沈海高速隧道事故已致26人死亡", u:"https://s.weibo.com/weibo?q=%E6%B2%88%E6%B5%B7%E9%AB%98%E9%80%9F%E9%9A%A7%E9%81%93%E4%BA%8B%E6%95%85%E5%B7%B2%E8%87%B426%E4%BA%BA%E6%AD%BB%E4%BA%A1", h:"6万"},
+    {t:"逐玉年度剧王", u:"https://s.weibo.com/weibo?q=%E9%80%90%E7%8E%89%E5%B9%B4%E5%BA%A6%E5%89%A7%E7%8E%8B", h:"5万"},
+    {t:"沈海高速吉坑隧道火情处置最新通报", u:"https://s.weibo.com/weibo?q=%E6%B2%88%E6%B5%B7%E9%AB%98%E9%80%9F%E5%90%89%E5%9D%91%E9%9A%A7%E9%81%93%E7%81%AB%E6%83%85%E5%A4%84%E7%BD%AE%E6%9C%80%E6%96%B0%E9%80%9A%E6%8A%A5", h:"5万"},
+    {t:"又有3550枚BTC被激活", u:"https://s.weibo.com/weibo?q=%E5%8F%88%E6%9C%893550%E6%9E%9ABTC%E8%A2%AB%E6%BF%80%E6%B4%BB", h:"5万"},
+    {t:"币圈继续崩盘", u:"https://s.weibo.com/weibo?q=%E5%B8%81%E5%9C%88%E7%BB%A7%E7%BB%AD%E5%B4%A9%E7%9B%98", h:"5万"}
+  ]},
+  { name:"知乎热榜", color:"#0f6fea", icon:"知", src:"https://www.zhihu.com/hot", rows:[
+    {t:"国务院安委会对沈海高速隧道起火事故挂牌督办", u:"https://www.zhihu.com/pin/2112570692633993370", h:"1756 万热度"},
+    {t:"比特币跌破 4.1 万美元，71 个沉寂十六七年的地址被激活，合计 3550 枚 BTC，哪些信息值得关注？", u:"https://www.zhihu.com/question/2112653176428152060", h:"736 万热度"},
+    {t:"12 月多地出现 31℃反常高温，这一气候信号背后有哪些值得警惕的风险？", u:"https://www.zhihu.com/question/2111675083508937299", h:"183 万热度"},
+    {t:"183 舰亮相中国航展，055 型导弹驱逐舰首次向公众开放，哪些细节值得关注？", u:"https://www.zhihu.com/question/2112470424575648178", h:"179 万热度"},
+    {t:"为啥 AI 剧里的人脸长得都很像？是训练素材或模型局限只能生成这样的，还是工作人员偷懒只生成这样的？", u:"https://www.zhihu.com/question/2110839680786874920", h:"98 万热度"},
+    {t:"钟南山不认同未来医生会失业，称 AI 无法替代医生沟通与共情能力，有道理吗？AI 时代医生的核心价值是什么？", u:"https://www.zhihu.com/question/2112589924520290297", h:"98 万热度"},
+    {t:"网友主动退还公司错发工资，后被以绩效不达标为由辞退，当事人怀疑辞退和还工资有关，真的有关吗？该怎么办？", u:"https://www.zhihu.com/question/2111837763486218226", h:"98 万热度"},
+    {t:"22 岁女孩花 16.5 万做未备案磁波刀治抑郁离世，这类医疗乱象该如何监管？", u:"https://www.zhihu.com/question/2110820591582306560", h:"97 万热度"},
+    {t:"小林制药保健品致数百人死亡、上千人肾损伤，暴露出哪些问题？跨境消费者被排除出赔偿名单，还能成功维权吗？", u:"https://www.zhihu.com/question/2112275417541501345", h:"97 万热度"},
+    {t:"如何看待据路透社报道，试验 33 号卫星在今年十月完成了一次天基拦截器试验?", u:"https://www.zhihu.com/question/2112550755710269093", h:"89 万热度"}
+  ]},
+  { name:"今日头条热榜", color:"#e82d2d", icon:"头", src:"https://www.toutiao.com/trending/", rows:[
+    {t:"国务院安委会挂牌督办26死隧道事故", u:"https://www.toutiao.com/trending/7715698554051759652/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715698554051759652%22%2C%22hot_board_impr_id%22%3A%2220261206054106E8179EE57362274C3058%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9B%BD%E5%8A%A1%E9%99%A2%E5%AE%89%E5%A7%94%E4%BC%9A%E6%8C%82%E7%89%8C%E7%9D%A3%E5%8A%9E26%E6%AD%BB%E9%9A%A7%E9%81%93%E4%BA%8B%E6%95%85%22%7D&rank=&style_id=40132&topic_id=7715698554051759652", h:"8738.3万"},
+    {t:"专家：歼-35性能大大超过美国F-35", u:"https://www.toutiao.com/trending/7713203310610219571/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227713203310610219571%22%2C%22hot_board_impr_id%22%3A%2220261206054106E8179EE57362274C3058%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%93%E5%AE%B6%EF%BC%9A%E6%AD%BC-35%E6%80%A7%E8%83%BD%E5%A4%A7%E5%A4%A7%E8%B6%85%E8%BF%87%E7%BE%8E%E5%9B%BDF-35%22%7D&rank=&style_id=40132&topic_id=7713203310610219571", h:"7906.7万"},
+    {t:"2026航展这些首秀有亿点震撼", u:"https://www.toutiao.com/article/7715698254542471722", h:"7154.3万"},
+    {t:"小伙吃一次槟榔最终确诊口腔癌", u:"https://www.toutiao.com/trending/7715781496446943273/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715781496446943273%22%2C%22hot_board_impr_id%22%3A%2220261206054106E8179EE57362274C3058%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%B0%8F%E4%BC%99%E5%90%83%E4%B8%80%E6%AC%A1%E6%A7%9F%E6%A6%94%E6%9C%80%E7%BB%88%E7%A1%AE%E8%AF%8A%E5%8F%A3%E8%85%94%E7%99%8C%22%7D&rank=&style_id=40132&topic_id=7715781496446943273", h:"6473.5万"},
+    {t:"顶尖华人AI人才为何集体离开美国", u:"https://www.toutiao.com/trending/7714855199348719666/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%224%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227714855199348719666%22%2C%22hot_board_impr_id%22%3A%2220261206054106E8179EE57362274C3058%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%A1%B6%E5%B0%96%E5%8D%8E%E4%BA%BAAI%E4%BA%BA%E6%89%8D%E4%B8%BA%E4%BD%95%E9%9B%86%E4%BD%93%E7%A6%BB%E5%BC%80%E7%BE%8E%E5%9B%BD%22%7D&rank=&style_id=40132&topic_id=7714855199348719666", h:"5857.4万"},
+    {t:"业内：后续房价或全面上涨", u:"https://www.toutiao.com/trending/7715299800661180955/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715299800661180955%22%2C%22hot_board_impr_id%22%3A%2220261206054106E8179EE57362274C3058%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%9A%E5%86%85%EF%BC%9A%E5%90%8E%E7%BB%AD%E6%88%BF%E4%BB%B7%E6%88%96%E5%85%A8%E9%9D%A2%E4%B8%8A%E6%B6%A8%22%7D&rank=&style_id=40132&topic_id=7715299800661180955", h:"5300.0万"},
+    {t:"小老虎进村睡觉被相关部门带走救助", u:"https://www.toutiao.com/trending/7715768435038847497/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715768435038847497%22%2C%22hot_board_impr_id%22%3A%2220261206054106E8179EE57362274C3058%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%B0%8F%E8%80%81%E8%99%8E%E8%BF%9B%E6%9D%91%E7%9D%A1%E8%A7%89%E8%A2%AB%E7%9B%B8%E5%85%B3%E9%83%A8%E9%97%A8%E5%B8%A6%E8%B5%B0%E6%95%91%E5%8A%A9%22%7D&rank=&style_id=40132&topic_id=7715768435038847497", h:"4795.7万"},
+    {t:"未来10年孩子要往这些方向培养", u:"https://www.toutiao.com/trending/7715394010433225266/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715394010433225266%22%2C%22hot_board_impr_id%22%3A%2220261206054106E8179EE57362274C3058%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%9C%AA%E6%9D%A510%E5%B9%B4%E5%AD%A9%E5%AD%90%E8%A6%81%E5%BE%80%E8%BF%99%E4%BA%9B%E6%96%B9%E5%90%91%E5%9F%B9%E5%85%BB%22%7D&rank=&style_id=40132&topic_id=7715394010433225266", h:"4339.3万"},
+    {t:"2029年全国高中将迎入学高峰", u:"https://www.toutiao.com/trending/7715757357620068874/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227715757357620068874%22%2C%22hot_board_impr_id%22%3A%2220261206054106E8179EE57362274C3058%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%222029%E5%B9%B4%E5%85%A8%E5%9B%BD%E9%AB%98%E4%B8%AD%E5%B0%86%E8%BF%8E%E5%85%A5%E5%AD%A6%E9%AB%98%E5%B3%B0%22%7D&rank=&style_id=40132&topic_id=7715757357620068874", h:"3926.4万"},
+    {t:"加油加满和加200有什么区别", u:"https://www.toutiao.com/trending/7714929125996560923/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227714929125996560923%22%2C%22hot_board_impr_id%22%3A%2220261206054106E8179EE57362274C3058%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%8A%A0%E6%B2%B9%E5%8A%A0%E6%BB%A1%E5%92%8C%E5%8A%A0200%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%22%7D&rank=&style_id=40132&topic_id=7714929125996560923", h:"3552.7万"}
+  ]},
+  { name:"澎湃热榜", color:"#0072bc", icon:"澎", src:"https://www.thepaper.cn/", rows:[
+    {t:"VOGUE回应求职大学生被挂：员工张某某被停职", u:"https://www.thepaper.cn/newsDetail_forward_34633942", h:""},
+    {t:"南京博物院院长王奇志被免职", u:"https://www.thepaper.cn/newsDetail_forward_34633781", h:""},
+    {t:"马上评｜一句“扶贫中”，Vogue莫欺少年穷", u:"https://www.thepaper.cn/newsDetail_forward_34631699", h:""},
+    {t:"沈海高速隧道着火事故：有遇难者是分拣鲍鱼苗女工，事发时正在回家路上", u:"https://www.thepaper.cn/newsDetail_forward_34635017", h:""},
+    {t:"境外飞机擅闯哈瓦那空投传单：古巴战机升空拦截，美官员称不知情未参与", u:"https://www.thepaper.cn/newsDetail_forward_34631528", h:""},
+    {t:"一架美F-16战机在霍尔木兹海峡附近坠毁", u:"https://www.thepaper.cn/newsDetail_forward_34629890", h:""},
+    {t:"钟南山：我不认为AI能代替医生，脸和声音都被克隆去带货了", u:"https://www.thepaper.cn/newsDetail_forward_34633311", h:""},
+    {t:"沈海高速隧道着火事故最新通报：客车及货车驾驶员等5人被控制", u:"https://www.thepaper.cn/newsDetail_forward_34634684", h:""},
+    {t:"澎湃回声|成都新津34米人行横道绿灯增加至约42秒，但未设置安全岛", u:"https://www.thepaper.cn/newsDetail_forward_34631203", h:""},
+    {t:"“每天工作11小时，收入都寄回广东老家”，42岁华人厨师纽约下班途中遭青少年围殴后身亡", u:"https://www.thepaper.cn/newsDetail_forward_34630638", h:""}
+  ]}
+]},
+{ cat:"视频热榜", items:[
+  { name:"抖音总榜", color:"#111", icon:"抖", src:"https://www.douyin.com/hot/", rows:[
+    {t:"#我要上热门 #养狗欢乐多 #不养狗不知其乐", u:"https://www.douyin.com/video/7714363336838638763", h:"3911万"},
+    {t:"#黄仁勋出席国会听证否认回报说 当地时间12月3日，黄仁勋出席国会参议院银行委员会的公开听证会。面对民主党参议员关于“特朗普是否期望从支持其复职中获取回报”，黄仁勋予以否认。不过，民主党议员依然坚持黄仁勋的回归“正是因为特朗普出手相救”，还称“黄仁勋与总统之间的亲密关系损害了国家安全”。", u:"https://www.douyin.com/video/7715324431677066547", h:"3885万"},
+    {t:"饭店的寒假工，强制轮休！", u:"https://www.douyin.com/video/7715290499225567731", h:"3135万"},
+    {t:"#一追就上头 手搓一条视频！", u:"https://www.douyin.com/video/7715087380223511779", h:"2636万"},
+    {t:"“沙滩双子星”", u:"https://www.douyin.com/video/7715355863280596954", h:"1963万"},
+    {t:"摄影界来了一位天才！#大兴安岭 #不冻河 #生态放养", u:"https://www.douyin.com/video/7714887765968049899", h:"1871万"},
+    {t:"什么？宗门师兄师姐为了守护天骄小师妹，全国各地飞来 开启最强形态#漫展#二次元", u:"https://www.douyin.com/video/7714607979965779240", h:"1756万"},
+    {t:"改装花费14万元！起步2秒“破百”的改装电摩被交警带进校园，作为交通安全警示教育案例。@临沂新闻", u:"https://www.douyin.com/video/7714876905903738162", h:"1555万"},
+    {t:"#下班到家的状态 #真实还原 #内容过于真实 #打工人的精神状态", u:"https://www.douyin.com/video/7714693554114789065", h:"1207万"},
+    {t:"有嘉宾来又吃上美食了！ @孙澈 #华味坊酸汤面叶 #华味坊陪你入冬 #样样不打烊", u:"https://www.douyin.com/video/7715013437713789169", h:"1121万"}
+  ]},
+  { name:"哔哩哔哩全站日榜", color:"#fb7299", icon:"B", src:"https://www.bilibili.com/v/popular/rank/all", rows:[
+    {t:"我确实拿这卡没办法【水无月菌】", u:"https://www.bilibili.com/video/BV156kYzVEqB", h:"69.7万"},
+    {t:"带着2026年的AI穿越回2008，它能帮我抓到凶手吗", u:"https://www.bilibili.com/video/BV1hMkWzVEXW", h:"58.3万"},
+    {t:"怪物虽然瞎，但是它跑得快！很快！怪物：耳朵也灵。", u:"https://www.bilibili.com/video/BV1Trksz6E3D", h:"115.7万"},
+    {t:"【独家】《凡人修仙传之慕兰之战》第27集【总第203集】", u:"https://www.bilibili.com/video/BV1Wgk4zzEPZ", h:"455.8万"},
+    {t:"「神圣的誓约」——《少女前线2：追放》莉丝贝特角色PV公开", u:"https://www.bilibili.com/video/BV177kpzEEGN", h:"44.3万"},
+    {t:"【AI娘在大学】5~8集合集篇", u:"https://www.bilibili.com/video/BV1yokhzXEdz", h:"13.1万"},
+    {t:"上线就送十连抽", u:"https://www.bilibili.com/video/BV1gLkWzzETx", h:"82.9万"},
+    {t:"【胀相无伤宿傩】看好了，这就是你们的大哥！【B站AI创造公开赛】", u:"https://www.bilibili.com/video/BV1t7kWzTEGk", h:"22.7万"},
+    {t:"【纪录片】守护解放西·传承季 第3集 停！越界了", u:"https://www.bilibili.com/video/BV1awkHzzE9Y", h:"203.9万"},
+    {t:"灭霸这个臭校尉，打个三国杀口糊一整把（2）", u:"https://www.bilibili.com/video/BV1Sjkxz1EGt", h:"89.1万"}
+  ]}
+]},
+{ cat:"科技与AI", items:[
+  { name:"36氪24小时热榜", color:"#2e6be6", icon:"36", src:"https://36kr.com/hot-list/catalog", rows:[
+    {t:"9点1氪丨小林制药毒保健品已致数百人死亡；英伟达向部分员工发放一次性股票奖励；“一代神车”宝来停产停售", u:"https://www.36kr.com/p/4098629352489990", h:""},
+    {t:"英伟达护城河塌了？杭州大神8年手搓平替，CUDA在GitHub被「开源」了", u:"https://www.36kr.com/p/4098800733078793", h:""},
+    {t:"屋漏偏逢暴雨！英伟达CUDA在GitHub被开源了", u:"https://www.36kr.com/p/4098646793979145", h:""},
+    {t:"中年男人最爱的「成功学大师」，成功入狱", u:"https://www.36kr.com/p/4098634436592899", h:""},
+    {t:"Anthropic罕见公开预训练Loss曲线：警告外界严重高估最强模型训练算力！", u:"https://www.36kr.com/p/4098562168521729", h:""},
+    {t:"OpenAI与马斯克官宣复合！从放话断供到上架最强GPT，只用了96天", u:"https://www.36kr.com/p/4098562313454597", h:""},
+    {t:"OpenAI被困在增长里", u:"https://www.36kr.com/p/4098980176074629", h:""},
+    {t:"给机器人做鞋垫，成了一门大生意", u:"https://www.36kr.com/p/4099068768765189", h:""}
+  ]},
+  { name:"果壳科学人", color:"#137752", icon:"果", src:"https://www.guokr.com/", rows:[
+    {t:"金属也会得“瘟疫”？只要一粒粉末就能“传染”一大片......", u:"https://www.guokr.com/article/470870/", h:""},
+    {t:"AI攻破加密算法?我们的账号密码，真的要“裸奔”了吗?", u:"https://www.guokr.com/article/470869/", h:""},
+    {t:"AI无畏「芯」程 ，麦芒50新品正式发布", u:"https://www.guokr.com/article/470868/", h:""},
+    {t:"“女明星的归宿都是蔡明，男明星老了变赵本山”，这是怎么回事？", u:"https://www.guokr.com/article/470866/", h:""},
+    {t:"发霉土豆还是完熟牛油果？不，是脱发刺猬！", u:"https://www.guokr.com/article/470864/", h:""},
+    {t:"当 AI 不再健忘，人终于可以“失忆”了吗？", u:"https://www.guokr.com/article/470863/", h:""},
+    {t:"冬天晾的衣服到底是冷还是湿，为什么我总是摸不出来？", u:"https://www.guokr.com/article/470862/", h:""},
+    {t:"“饿了要吃饭”都得教很多遍，他们真的还需要一份工作吗？", u:"https://www.guokr.com/article/470860/", h:""},
+    {t:"我妈用AI生成了一个酷似她自己的老伴", u:"https://www.guokr.com/article/470855/", h:""},
+    {t:"当我们无所不知，还有什么值得亲自体验？", u:"https://www.guokr.com/article/470852/", h:""}
+  ]}
+]},
+{ cat:"医药健康", items:[
+  { name:"医学界", color:"#0e8f6a", icon:"医", src:"https://www.yxj.org.cn/", rows:[
+    {t:"脑子里的血管堵了，吃药却不管用？医生揪出背后“真凶”", u:"https://www.yxj.org.cn/detailPage?articleId=513437", h:""},
+    {t:"冲上热搜！日本毒保健品致百人死亡", u:"https://www.yxj.org.cn/detailPage?articleId=513444", h:""},
+    {t:"“泰山奖”得主陈志坚，再获1000万元大奖", u:"https://www.yxj.org.cn/detailPage?articleId=513446", h:""},
+    {t:"最新丨我国已进入呼吸道传染病高发季！流感居首，门急诊阳性率已接近1/3，为第二位病原体4倍余，在不同年龄组、不同区域中均为主要流行", u:"https://www.yxj.org.cn/detailPage?articleId=513403", h:""},
+    {t:"泛实体瘤HER2检测共识下的专科实践：妇瘤HER2检测的标准化整合", u:"https://www.yxj.org.cn/detailPage?articleId=513319", h:""},
+    {t:"辅助靶向治疗的时长探索：揭开EGFR突变肺癌术后复发的时间规律", u:"https://www.yxj.org.cn/detailPage?articleId=513430", h:""},
+    {t:"甘肃白银一医院党委委员被查！", u:"https://www.yxj.org.cn/detailPage?articleId=439980", h:""},
+    {t:"日本启动全球首例牙齿再生药物临床试验，吃药就能长出新牙？", u:"https://www.yxj.org.cn/detailPage?articleId=439978", h:""},
+    {t:"儿童急性鼻窦炎选择头孢克肟还是头孢地尼？为什么？", u:"https://www.yxj.org.cn/detailPage?articleId=439490", h:""},
+    {t:"铜绿假单胞菌下呼吸道感染如何经验治疗？2表总结！", u:"https://www.yxj.org.cn/detailPage?articleId=439489", h:""}
+  ]}
+]}
+];
+
+const catOrder = ["全网热搜","视频热榜","科技与AI","医药健康"];
+const CAT_CLASS = {"全网热搜":"cat-blue","视频热榜":"cat-red","公众号热文":"cat-green","科技与AI":"cat-purple","医药健康":"cat-teal","技术社区":"cat-orange"};
+let activeCat = null;
+
+function rankClass(i){ return i<=3 ? "rk-"+i : "rk-n"; }
+
+function renderNav(){
+  const nav = document.getElementById("nav");
+  let html = `<button class="nav-btn active" data-cat="">全部</button>`;
+  catOrder.forEach(c => { html += `<button class="nav-btn" data-cat="${c}">${c}</button>`; });
+  html += `<span class="nav-note">点分类筛选 · 点标题在新标签页打开原文</span>`;
+  nav.innerHTML = html;
+  nav.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      nav.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCat = btn.dataset.cat;
+      renderApp();
+    });
+  });
+}
+
+function renderApp(){
+  const app = document.getElementById("app");
+  let html = "";
+  DATA.filter(d => !activeCat || d.cat === activeCat).forEach(block => {
+    const total = block.items.reduce((s,x)=>s+x.rows.length,0);
+    html += `<section class="cat-block ${CAT_CLASS[block.cat]}">`;
+    const nc = block.items.length === 4 ? 2 : Math.min(block.items.length, 3);
+    html += `<div class="cat-head"><span class="cat-bar"></span><span class="cat-name">${block.cat}</span><span class="cat-count">${block.items.length} 源 · ${total} 条</span></div><div class="grid cols-${nc}">`;
+    block.items.forEach(src => {
+      html += `<div class="src-card"><div class="src-head"><span class="src-ico" style="background:${src.color}">${src.icon}</span><span class="src-name">${src.name}</span><a class="src-link" href="${src.src}" target="_blank" rel="noopener">来源 ↗</a></div>`;
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      src.rows.forEach((r,i) => {
+        html += `<div class="row"><span class="rk ${rankClass(i+1)}">${i+1}</span><div class="rk-body">`;
+        html += `<div class="rk-top"><a class="rk-title" href="${r.u}" title="${esc(r.t)}" target="_blank" rel="noopener">${r.t}</a>${r.h?`<span class="rk-heat">${r.h}</span>`:""}</div></div></div>`;
+      });
+      html += `</div>`;
+    });
+    html += `</div></section>`;
+  });
+  app.innerHTML = html;
+}
+
+document.getElementById("fetch-time").textContent = FETCH_TIME;
+renderNav();
+renderApp();
+document.getElementById("to-top").addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+</script>
+</body>
+</html>
