@@ -110,107 +110,107 @@ footer{margin-top:24px;padding:14px 16px 0;border-top:1px solid var(--line);font
 </footer>
 
 <script>
-const FETCH_TIME = "2026-12-25 03:45";
+const FETCH_TIME = "2026-12-25 16:30";
 
 const DATA = [
 { cat:"全网热搜", items:[
   { name:"微博热搜", color:"#e6162d", icon:"微", src:"https://s.weibo.com/top/summary", rows:[
-    {t:"PEL", u:"https://s.weibo.com/weibo?q=PEL", h:"38万"},
-    {t:"退休副总两次申请返岗被拒", u:"https://s.weibo.com/weibo?q=%E9%80%80%E4%BC%91%E5%89%AF%E6%80%BB%E4%B8%A4%E6%AC%A1%E7%94%B3%E8%AF%B7%E8%BF%94%E5%B2%97%E8%A2%AB%E6%8B%92", h:"17万"},
-    {t:"让世界看见我们的节日", u:"https://s.weibo.com/weibo?q=%E8%AE%A9%E4%B8%96%E7%95%8C%E7%9C%8B%E8%A7%81%E6%88%91%E4%BB%AC%E7%9A%84%E8%8A%82%E6%97%A5", h:"16万"},
-    {t:"PEL补偿方案", u:"https://s.weibo.com/weibo?q=PEL%E8%A1%A5%E5%81%BF%E6%96%B9%E6%A1%88", h:"15万"},
-    {t:"青稚国内赛21个MVP", u:"https://s.weibo.com/weibo?q=%E9%9D%92%E7%A8%9A%E5%9B%BD%E5%86%85%E8%B5%9B21%E4%B8%AAMVP", h:"12万"},
-    {t:"金晨团队让她不要再提节目了", u:"https://s.weibo.com/weibo?q=%E9%87%91%E6%99%A8%E5%9B%A2%E9%98%9F%E8%AE%A9%E5%A5%B9%E4%B8%8D%E8%A6%81%E5%86%8D%E6%8F%90%E8%8A%82%E7%9B%AE%E4%BA%86", h:"12万"},
-    {t:"胡先煦李宛妲做客刘畊宏直播间", u:"https://s.weibo.com/weibo?q=%E8%83%A1%E5%85%88%E7%85%A6%E6%9D%8E%E5%AE%9B%E5%A6%B2%E5%81%9A%E5%AE%A2%E5%88%98%E7%95%8A%E5%AE%8F%E7%9B%B4%E6%92%AD%E9%97%B4", h:"12万"},
-    {t:"卫健局介入15岁少年做CT摔落后身亡", u:"https://s.weibo.com/weibo?q=%E5%8D%AB%E5%81%A5%E5%B1%80%E4%BB%8B%E5%85%A515%E5%B2%81%E5%B0%91%E5%B9%B4%E5%81%9ACT%E6%91%94%E8%90%BD%E5%90%8E%E8%BA%AB%E4%BA%A1", h:"11万"},
-    {t:"PEL退票公告", u:"https://s.weibo.com/weibo?q=PEL%E9%80%80%E7%A5%A8%E5%85%AC%E5%91%8A", h:"10万"},
-    {t:"难怪女明星无论多瘦脸都是饱满的", u:"https://s.weibo.com/weibo?q=%E9%9A%BE%E6%80%AA%E5%A5%B3%E6%98%8E%E6%98%9F%E6%97%A0%E8%AE%BA%E5%A4%9A%E7%98%A6%E8%84%B8%E9%83%BD%E6%98%AF%E9%A5%B1%E6%BB%A1%E7%9A%84", h:"10万"}
+    {t:"习近平2026外交足迹", u:"https://s.weibo.com/weibo?q=%E4%B9%A0%E8%BF%91%E5%B9%B32026%E5%A4%96%E4%BA%A4%E8%B6%B3%E8%BF%B9", h:""},
+    {t:"哈利波特", u:"https://s.weibo.com/weibo?q=%E5%93%88%E5%88%A9%E6%B3%A2%E7%89%B9", h:"212.8万"},
+    {t:"县城体制内女性为什么难找对象", u:"https://s.weibo.com/weibo?q=%E5%8E%BF%E5%9F%8E%E4%BD%93%E5%88%B6%E5%86%85%E5%A5%B3%E6%80%A7%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9A%BE%E6%89%BE%E5%AF%B9%E8%B1%A1", h:"94.3万"},
+    {t:"三十项举措护航民营经济高质量发展", u:"https://s.weibo.com/weibo?q=%E4%B8%89%E5%8D%81%E9%A1%B9%E4%B8%BE%E6%8E%AA%E6%8A%A4%E8%88%AA%E6%B0%91%E8%90%A5%E7%BB%8F%E6%B5%8E%E9%AB%98%E8%B4%A8%E9%87%8F%E5%8F%91%E5%B1%95", h:"78.3万"},
+    {t:"马天宇回应不和好", u:"https://s.weibo.com/weibo?q=%E9%A9%AC%E5%A4%A9%E5%AE%87%E5%9B%9E%E5%BA%94%E4%B8%8D%E5%92%8C%E5%A5%BD", h:"69.8万"},
+    {t:"上海司机一天跑3600像回十年前", u:"https://s.weibo.com/weibo?q=%E4%B8%8A%E6%B5%B7%E5%8F%B8%E6%9C%BA%E4%B8%80%E5%A4%A9%E8%B7%913600%E5%83%8F%E5%9B%9E%E5%8D%81%E5%B9%B4%E5%89%8D", h:"67.7万"},
+    {t:"后会友期下期才是真结局", u:"https://s.weibo.com/weibo?q=%E5%90%8E%E4%BC%9A%E5%8F%8B%E6%9C%9F%E4%B8%8B%E6%9C%9F%E6%89%8D%E6%98%AF%E7%9C%9F%E7%BB%93%E5%B1%80", h:"64.4万"},
+    {t:"开封清明上河园提前过年啦", u:"https://s.weibo.com/weibo?q=%E5%BC%80%E5%B0%81%E6%B8%85%E6%98%8E%E4%B8%8A%E6%B2%B3%E5%9B%AD%E6%8F%90%E5%89%8D%E8%BF%87%E5%B9%B4%E5%95%A6", h:""},
+    {t:"哈利波特 腾讯不同步", u:"https://s.weibo.com/weibo?q=%E5%93%88%E5%88%A9%E6%B3%A2%E7%89%B9+%E8%85%BE%E8%AE%AF%E4%B8%8D%E5%90%8C%E6%AD%A5", h:"55.7万"},
+    {t:"青稚两个小时太久了", u:"https://s.weibo.com/weibo?q=%E9%9D%92%E7%A8%9A%E4%B8%A4%E4%B8%AA%E5%B0%8F%E6%97%B6%E5%A4%AA%E4%B9%85%E4%BA%86", h:"47.5万"}
   ]},
   { name:"知乎热榜", color:"#0f6fea", icon:"知", src:"https://www.zhihu.com/hot", rows:[
-    {t:"如何评价孟加拉国官宣采购 20 架歼 -10？", u:"https://www.zhihu.com/question/2119447316532876945", h:"969 万热度"},
-    {t:"收养「宫百万」的救助中心开通国内账号，发文称「从未索要钱财」，说法可信吗？白虎后续能得到妥善安置吗？", u:"https://www.zhihu.com/question/2119492512750515596", h:"575 万热度"},
-    {t:"如何看待 Deepseek 拿着最少的卡却被抱着最大的期望？", u:"https://www.zhihu.com/question/2119460478824996971", h:"432 万热度"},
-    {t:"腾讯版「龙虾」QClaw 正式停止运营，如何看待它的退场？为什么这款产品最终没能长期运营下去？", u:"https://www.zhihu.com/question/2119392097870540933", h:"431 万热度"},
-    {t:"东北方言「干啥」，是否已经在全国范围替代了「干什么」、「做什么」？", u:"https://www.zhihu.com/question/1922216938060355088", h:"368 万热度"},
-    {t:"从瑞幸到大宝，沈阳保洁大叔的时尚大片为什么如此出圈？为什么有些人不穿奢侈品也能自带贵气？", u:"https://www.zhihu.com/question/2118789949931774972", h:"306 万热度"},
-    {t:"雷军称手机市场竞争难度远超汽车，厂商市场份额相差无几，为什么手机行业这么卷，但消费者换机欲望越来越小？", u:"https://www.zhihu.com/question/2119409275697227471", h:"207 万热度"},
-    {t:"曝字节跳动前 AI 负责人吴永辉即将离职，理由为「个人原因」，为何选择在此时离职？可能将由谁接替他的职位？", u:"https://www.zhihu.com/question/2119545259558564985", h:"203 万热度"},
-    {t:"持续低温广东人仍坚持天天洗澡，这一习惯背后有哪些现实考量？", u:"https://www.zhihu.com/question/2118402599531693419", h:"176 万热度"},
-    {t:"混元正式发布并开源 Hy4.1 flash，称「更快，更强，价格不变」，实际体验如何？", u:"https://www.zhihu.com/question/2119420080316605630", h:"149 万热度"}
+    {t:"机车返厂维修 14 天未解决，张雪当场开除技师，如何看待这一管理方式？", u:"https://www.zhihu.com/question/2119451837795455154", h:"763 万热度"},
+    {t:"杭州小伙花几十元「罩住自己过冬」，用金属架子和透明塑料薄膜自制「保暖房」，保暖性如何？会有安全隐患吗？", u:"https://www.zhihu.com/question/2115823133701821559", h:"218 万热度"},
+    {t:"男子订婚后因是试管婴儿遭退婚，试管婴儿会对生育有影响吗？我国法律对婚前需告知的重大疾病是如何界定的？", u:"https://www.zhihu.com/question/2117402614484689820", h:"199 万热度"},
+    {t:"如何评价新晋网红文王，她是如何做到一夜爆火，增粉数百万的？", u:"https://www.zhihu.com/question/2118712764080320922", h:"180 万热度"},
+    {t:"特朗普称不会否决芯片管制法案，此前他表示该法案会引发大规模贸易战，原因有哪些？还可能有什么影响？", u:"https://www.zhihu.com/question/2119701216980759875", h:"168 万热度"},
+    {t:"男子收 1300 万拆迁款后被抓，羁押 541 天终判无罪，法院瞒着他到村委会宣读道歉公告，该做法合理吗？", u:"https://www.zhihu.com/question/2117651947624850518", h:"162 万热度"},
+    {t:"金晨在直播中对着一盘午餐肉说「怎么这么像假的」，这到底是什么意思？", u:"https://www.zhihu.com/question/2119565665183069793", h:"158 万热度"},
+    {t:"为什么超级有钱人的衣服，看起来都不贵？", u:"https://www.zhihu.com/question/597073163", h:"157 万热度"},
+    {t:"《后会友期》大结局许飞、厉娜最终选择不和好，怎样看待她们的选择？", u:"https://www.zhihu.com/question/2119772894649775036", h:"156 万热度"},
+    {t:"2026 知乎影视高分榜单发布，你的年度片单有哪些？", u:"https://www.zhihu.com/parker/campaign/2119075365100508050?zh_hide_nav_bar=true", h:"156 万热度"}
   ]},
   { name:"今日头条热榜", color:"#e82d2d", icon:"头", src:"https://www.toutiao.com/trending/", rows:[
-    {t:"1.5厘米肺结节2年后确诊肺癌", u:"https://www.toutiao.com/trending/7722755426093121586/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722755426093121586%22%2C%22hot_board_impr_id%22%3A%22202612250345080AD2B679263428671765%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%221.5%E5%8E%98%E7%B1%B3%E8%82%BA%E7%BB%93%E8%8A%822%E5%B9%B4%E5%90%8E%E7%A1%AE%E8%AF%8A%E8%82%BA%E7%99%8C%22%7D&rank=&style_id=40132&topic_id=7722755426093121586", h:"1809.8万"},
-    {t:"特朗普对华芯片管控态度为何生变", u:"https://www.toutiao.com/trending/7722865940982926911/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722865940982926911%22%2C%22hot_board_impr_id%22%3A%22202612250345080AD2B679263428671765%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%89%B9%E6%9C%97%E6%99%AE%E5%AF%B9%E5%8D%8E%E8%8A%AF%E7%89%87%E7%AE%A1%E6%8E%A7%E6%80%81%E5%BA%A6%E4%B8%BA%E4%BD%95%E7%94%9F%E5%8F%98%22%7D&rank=&style_id=40132&topic_id=7722865940982926911", h:"1637.6万"},
-    {t:"2027年度载人航天飞行任务清单来了", u:"https://www.toutiao.com/trending/7722353780305690643/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722353780305690643%22%2C%22hot_board_impr_id%22%3A%22202612250345080AD2B679263428671765%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%222027%E5%B9%B4%E5%BA%A6%E8%BD%BD%E4%BA%BA%E8%88%AA%E5%A4%A9%E9%A3%9E%E8%A1%8C%E4%BB%BB%E5%8A%A1%E6%B8%85%E5%8D%95%E6%9D%A5%E4%BA%86%22%7D&rank=&style_id=40132&topic_id=7722353780305690643", h:"1481.7万"},
-    {t:"这届年轻人为什么偏爱只工作不上班", u:"https://www.toutiao.com/trending/7722775153545068554/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722775153545068554%22%2C%22hot_board_impr_id%22%3A%22202612250345080AD2B679263428671765%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%BF%99%E5%B1%8A%E5%B9%B4%E8%BD%BB%E4%BA%BA%E4%B8%BA%E4%BB%80%E4%B9%88%E5%81%8F%E7%88%B1%E5%8F%AA%E5%B7%A5%E4%BD%9C%E4%B8%8D%E4%B8%8A%E7%8F%AD%22%7D&rank=&style_id=40132&topic_id=7722775153545068554", h:"1340.7万"},
-    {t:"邵永灵：中国对美反制牌远不止稀土", u:"https://www.toutiao.com/trending/7722869853081570835/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722869853081570835%22%2C%22hot_board_impr_id%22%3A%22202612250345080AD2B679263428671765%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%82%B5%E6%B0%B8%E7%81%B5%EF%BC%9A%E4%B8%AD%E5%9B%BD%E5%AF%B9%E7%BE%8E%E5%8F%8D%E5%88%B6%E7%89%8C%E8%BF%9C%E4%B8%8D%E6%AD%A2%E7%A8%80%E5%9C%9F%22%7D&rank=&style_id=40132&topic_id=7722869853081570835", h:"1213.1万"},
-    {t:"明年养老金会怎么涨", u:"https://www.toutiao.com/trending/7722874245935533595/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722874245935533595%22%2C%22hot_board_impr_id%22%3A%22202612250345080AD2B679263428671765%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E6%98%8E%E5%B9%B4%E5%85%BB%E8%80%81%E9%87%91%E4%BC%9A%E6%80%8E%E4%B9%88%E6%B6%A8%22%7D&rank=&style_id=40132&topic_id=7722874245935533595", h:"1097.7万"},
-    {t:"今年国内油价以下跌收官", u:"https://www.toutiao.com/trending/7722761928359022122/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722761928359022122%22%2C%22hot_board_impr_id%22%3A%22202612250345080AD2B679263428671765%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%BB%8A%E5%B9%B4%E5%9B%BD%E5%86%85%E6%B2%B9%E4%BB%B7%E4%BB%A5%E4%B8%8B%E8%B7%8C%E6%94%B6%E5%AE%98%22%7D&rank=&style_id=40132&topic_id=7722761928359022122", h:"993.2万"},
-    {t:"官方成立工作组进驻娃哈哈下沙基地", u:"https://www.toutiao.com/trending/7722817707275456051/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722817707275456051%22%2C%22hot_board_impr_id%22%3A%22202612250345080AD2B679263428671765%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%AE%98%E6%96%B9%E6%88%90%E7%AB%8B%E5%B7%A5%E4%BD%9C%E7%BB%84%E8%BF%9B%E9%A9%BB%E5%A8%83%E5%93%88%E5%93%88%E4%B8%8B%E6%B2%99%E5%9F%BA%E5%9C%B0%22%7D&rank=&style_id=40132&topic_id=7722817707275456051", h:"898.7万"},
-    {t:"京冀首条跨省地铁周六通车", u:"https://www.toutiao.com/trending/7722636522721116202/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722636522721116202%22%2C%22hot_board_impr_id%22%3A%22202612250345080AD2B679263428671765%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%BA%AC%E5%86%80%E9%A6%96%E6%9D%A1%E8%B7%A8%E7%9C%81%E5%9C%B0%E9%93%81%E5%91%A8%E5%85%AD%E9%80%9A%E8%BD%A6%22%7D&rank=&style_id=40132&topic_id=7722636522721116202", h:"813.2万"},
-    {t:"国防部发布纪念长津湖战役胜利海报", u:"https://www.toutiao.com/trending/7722825088177537563/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722825088177537563%22%2C%22hot_board_impr_id%22%3A%22202612250345080AD2B679263428671765%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9B%BD%E9%98%B2%E9%83%A8%E5%8F%91%E5%B8%83%E7%BA%AA%E5%BF%B5%E9%95%BF%E6%B4%A5%E6%B9%96%E6%88%98%E5%BD%B9%E8%83%9C%E5%88%A9%E6%B5%B7%E6%8A%A5%22%7D&rank=&style_id=40132&topic_id=7722825088177537563", h:"735.8万"}
+    {t:"若美方芯片法案生效 中方必将反制", u:"https://www.toutiao.com/trending/7723047199067717683/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723047199067717683%22%2C%22hot_board_impr_id%22%3A%2220261225163000E6885A5C3E9A44CA95B5%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%8B%A5%E7%BE%8E%E6%96%B9%E8%8A%AF%E7%89%87%E6%B3%95%E6%A1%88%E7%94%9F%E6%95%88+%E4%B8%AD%E6%96%B9%E5%BF%85%E5%B0%86%E5%8F%8D%E5%88%B6%22%7D&rank=&style_id=40132&topic_id=7723047199067717683", h:"868.3万"},
+    {t:"上海C罗雕像被连夜拆除", u:"https://www.toutiao.com/trending/7723048594097914394/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%220%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723048594097914394%22%2C%22hot_board_impr_id%22%3A%2220261225163000E6885A5C3E9A44CA95B5%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%8A%E6%B5%B7C%E7%BD%97%E9%9B%95%E5%83%8F%E8%A2%AB%E8%BF%9E%E5%A4%9C%E6%8B%86%E9%99%A4%22%7D&rank=&style_id=40132&topic_id=7723048594097914394", h:"785.7万"},
+    {t:"多地全力保障冬季果蔬供应", u:"https://www.toutiao.com/trending/7722960886406692905/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722960886406692905%22%2C%22hot_board_impr_id%22%3A%2220261225163000E6885A5C3E9A44CA95B5%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%A4%9A%E5%9C%B0%E5%85%A8%E5%8A%9B%E4%BF%9D%E9%9A%9C%E5%86%AC%E5%AD%A3%E6%9E%9C%E8%94%AC%E4%BE%9B%E5%BA%94%22%7D&rank=&style_id=40132&topic_id=7722960886406692905", h:"710.9万"},
+    {t:"特朗普为何不否决最严芯片法案", u:"https://www.toutiao.com/trending/7723139804715552275/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2213%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723139804715552275%22%2C%22hot_board_impr_id%22%3A%2220261225163000E6885A5C3E9A44CA95B5%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%89%B9%E6%9C%97%E6%99%AE%E4%B8%BA%E4%BD%95%E4%B8%8D%E5%90%A6%E5%86%B3%E6%9C%80%E4%B8%A5%E8%8A%AF%E7%89%87%E6%B3%95%E6%A1%88%22%7D&rank=&style_id=40132&topic_id=7723139804715552275", h:"643.3万"},
+    {t:"京东2026年终奖公告", u:"https://www.toutiao.com/trending/7723061299647463974/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723061299647463974%22%2C%22hot_board_impr_id%22%3A%2220261225163000E6885A5C3E9A44CA95B5%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%BA%AC%E4%B8%9C2026%E5%B9%B4%E7%BB%88%E5%A5%96%E5%85%AC%E5%91%8A%22%7D&rank=&style_id=40132&topic_id=7723061299647463974", h:"582.0万"},
+    {t:"马天宇张萌居然没和好", u:"https://www.toutiao.com/trending/7716828592776367616/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227716828592776367616%22%2C%22hot_board_impr_id%22%3A%2220261225163000E6885A5C3E9A44CA95B5%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%A9%AC%E5%A4%A9%E5%AE%87%E5%BC%A0%E8%90%8C%E5%B1%85%E7%84%B6%E6%B2%A1%E5%92%8C%E5%A5%BD%22%7D&rank=&style_id=40132&topic_id=7716828592776367616", h:"526.7万"},
+    {t:"马斯克警告日本正在走向衰亡", u:"https://www.toutiao.com/trending/7720520432709370419/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227720520432709370419%22%2C%22hot_board_impr_id%22%3A%2220261225163000E6885A5C3E9A44CA95B5%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%A9%AC%E6%96%AF%E5%85%8B%E8%AD%A6%E5%91%8A%E6%97%A5%E6%9C%AC%E6%AD%A3%E5%9C%A8%E8%B5%B0%E5%90%91%E8%A1%B0%E4%BA%A1%22%7D&rank=&style_id=40132&topic_id=7720520432709370419", h:"476.5万"},
+    {t:"张雪调侃想请卖老人880万保险销售", u:"https://www.toutiao.com/trending/7722803650800123967/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722803650800123967%22%2C%22hot_board_impr_id%22%3A%2220261225163000E6885A5C3E9A44CA95B5%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%BC%A0%E9%9B%AA%E8%B0%83%E4%BE%83%E6%83%B3%E8%AF%B7%E5%8D%96%E8%80%81%E4%BA%BA880%E4%B8%87%E4%BF%9D%E9%99%A9%E9%94%80%E5%94%AE%22%7D&rank=&style_id=40132&topic_id=7722803650800123967", h:"431.2万"},
+    {t:"双创指数均跌超2% 全市场近百股跌停", u:"https://www.toutiao.com/trending/7723134692110634532/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%225%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227723134692110634532%22%2C%22hot_board_impr_id%22%3A%2220261225163000E6885A5C3E9A44CA95B5%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%8F%8C%E5%88%9B%E6%8C%87%E6%95%B0%E5%9D%87%E8%B7%8C%E8%B6%852%25+%E5%85%A8%E5%B8%82%E5%9C%BA%E8%BF%91%E7%99%BE%E8%82%A1%E8%B7%8C%E5%81%9C%22%7D&rank=&style_id=40132&topic_id=7723134692110634532", h:"390.2万"},
+    {t:"老人连续33年赴韶山瞻仰伟人铜像", u:"https://www.toutiao.com/trending/7722955499578835506/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%220%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722955499578835506%22%2C%22hot_board_impr_id%22%3A%2220261225163000E6885A5C3E9A44CA95B5%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%80%81%E4%BA%BA%E8%BF%9E%E7%BB%AD33%E5%B9%B4%E8%B5%B4%E9%9F%B6%E5%B1%B1%E7%9E%BB%E4%BB%B0%E4%BC%9F%E4%BA%BA%E9%93%9C%E5%83%8F%22%7D&rank=&style_id=40132&topic_id=7722955499578835506", h:"353.0万"}
   ]},
   { name:"澎湃热榜", color:"#0072bc", icon:"澎", src:"https://www.thepaper.cn/", rows:[
     {t:"孟加拉国官宣从中国采购歼-10CE战机，据披露数量为20架", u:"https://www.thepaper.cn/newsDetail_forward_34777651", h:""},
-    {t:"山西新绛县一化工厂爆炸5人失联，今年市县两级领导都曾到厂调研安全生产", u:"https://www.thepaper.cn/newsDetail_forward_34774249", h:""},
     {t:"一牧场女工的慢性布病之困：不能劳动，却无法认定劳动能力障碍等级", u:"https://www.thepaper.cn/newsDetail_forward_34778310", h:""},
+    {t:"实测7款国产大模型写年终总结，AI能读懂你的工作吗", u:"https://www.thepaper.cn/newsDetail_forward_34592399", h:""},
+    {t:"大江东｜上海出租车新政：如何答好市民、司机的期待？", u:"https://www.thepaper.cn/newsDetail_forward_34780316", h:""},
+    {t:"中央纪委国家监委公开通报六起违反中央八项规定精神典型问题", u:"https://www.thepaper.cn/newsDetail_forward_34777987", h:""},
+    {t:"研究生考试后窗口期举办招聘会，多所高校呼吁学生不要“一条路走到黑”", u:"https://www.thepaper.cn/newsDetail_forward_34779579", h:""},
     {t:"青海省人大常委会原副主任鸟成云被查，长期在青海工作", u:"https://www.thepaper.cn/newsDetail_forward_34778499", h:""},
-    {t:"日本前自卫官被判18个月监禁，自称受“神明”指引持刀闯中国使馆", u:"https://www.thepaper.cn/newsDetail_forward_34774596", h:""},
-    {t:"马上评｜“李乃文在暗示谁”不该是个问题", u:"https://www.thepaper.cn/newsDetail_forward_34776763", h:""},
-    {t:"马上评｜冬天穿短袖工装，魏家凉皮别对员工太“凉”", u:"https://www.thepaper.cn/newsDetail_forward_34775262", h:""},
-    {t:"今年育儿补贴已发放超过2900万人，明年1月4日开启新一年度申请", u:"https://www.thepaper.cn/newsDetail_forward_34773970", h:""},
-    {t:"树兰（博鳌）医院：部分机构擅自使用院士团队名义进行商业背书，误导患者", u:"https://www.thepaper.cn/newsDetail_forward_34775557", h:""},
-    {t:"直播丨“大音希声：八大山人诞辰四百周年书画艺术大展”线上专家导赏", u:"https://www.thepaper.cn/newsDetail_forward_34761198", h:""}
+    {t:"言短意长｜“马车专业刚毕业，汽车已来了”作文题有新意", u:"https://www.thepaper.cn/newsDetail_forward_34783540", h:""},
+    {t:"硕博培养新模式！“学位+急需高层次人才培养专项”管理办法来了", u:"https://www.thepaper.cn/newsDetail_forward_34783298", h:""},
+    {t:"新国标充电宝卖到400元，贵在哪、值不值", u:"https://www.thepaper.cn/newsDetail_forward_34753987", h:""}
   ]}
 ]},
 { cat:"视频热榜", items:[
   { name:"抖音总榜", color:"#111", icon:"抖", src:"https://www.douyin.com/hot/", rows:[
-    {t:"#媒体原创 12月22日报道，广东中山。#专访曝光甲醛白菜博主渔猎齐哥 ，#渔猎齐哥回应曝光甲醛白菜影响农户 ：我也比较纠结，但农户没有一点责任吗？口碑需要所有人共同努力，每个人都要监督，不能你不吃就不说。#当事人会客厅", u:"https://www.douyin.com/video/7722069701450288420", h:"4520万"},
-    {t:"在俄罗斯车掉悬崖下面，我们三个跳车了，天崩开局. #陶大鹏 #旅行 #交换100个旅途故事 #交换世界计划 #自驾游", u:"https://www.douyin.com/video/7722206985604631823", h:"3838万"},
-    {t:"哈弗H6玩涮冰锅出不来了找个代驾来开 #长春第一大冰锅 #长城车主 #代驾小哥", u:"https://www.douyin.com/video/7722215993980062971", h:"2183万"},
-    {t:"2027羊年福字来啦！简单又好看，适合带孩子一起画。#新年福字 #羊年福字 #写福字", u:"https://www.douyin.com/video/7722043819403179961", h:"1994万"},
-    {t:"这个技艺不能失手，会它的只剩一个70岁老人，竹海飞人 #抖音非遗年终大赏 #2026我的年度精选@毛康达 @雷小翼：东东方方", u:"https://www.douyin.com/video/7720993152772951306", h:"1706万"},
-    {t:"这一声妈妈，硬汉人设直接破防", u:"https://www.douyin.com/video/7722267971950779722", h:"1613万"},
-    {t:"王者也能听声辨位！S46新赛季改动之 峡谷功能调整#王者荣耀 #王者新赛季 #王者S46新赛季", u:"https://www.douyin.com/video/7722131665401598842", h:"1501万"},
-    {t:"恋爱这不就谈上了#小技巧", u:"https://www.douyin.com/video/7721506017900530944", h:"1500万"},
-    {t:"〈第13集〉爸爸给钱撑腰，婆婆装模作样。", u:"https://www.douyin.com/video/7722072564020911993", h:"1078万"},
-    {t:"“我不是中国人谁是中国人” 台湾老人怒怼“青鸟”： 整天说谎造谣 胡说八道#看台海", u:"https://www.douyin.com/video/7721309031217964658", h:"1027万"}
+    {t:"#媒体原创 12月22日报道，广东中山。#专访曝光甲醛白菜博主渔猎齐哥 ，#渔猎齐哥回应曝光甲醛白菜影响农户 ：我也比较纠结，但农户没有一点责任吗？口碑需要所有人共同努力，每个人都要监督，不能你不吃就不说。#当事人会客厅", u:"https://www.douyin.com/video/7722069701450288420", h:"2663万"},
+    {t:"这个技艺不能失手，会它的只剩一个70岁老人，竹海飞人 #抖音非遗年终大赏 #2026我的年度精选@毛康达 @雷小翼：东东方方", u:"https://www.douyin.com/video/7720993152772951306", h:"2233万"},
+    {t:"不加一滴水的酥锅，罐头般的口感保姆级教程来袭！！ #酥锅 #村驴必吃榜 #年夜菜 #抖音美食跟学大赛", u:"https://www.douyin.com/video/7722331297556827446", h:"2165万"},
+    {t:"这一声妈妈，硬汉人设直接破防", u:"https://www.douyin.com/video/7722267971950779722", h:"2008万"},
+    {t:"〈第14集〉老公月底放假，医生说营养差", u:"https://www.douyin.com/video/7722822697592201449", h:"1759万"},
+    {t:"请记住12月24日，中国人的“平安夜”是中国人民志愿军战士给的#媒体原创 #中国人民志愿军 #革命先烈#铭记先辈 #世界和平", u:"https://www.douyin.com/video/7722478522736944488", h:"1743万"},
+    {t:"在俄罗斯车掉悬崖下面，我们三个跳车了，天崩开局. #陶大鹏 #旅行 #交换100个旅途故事 #交换世界计划 #自驾游", u:"https://www.douyin.com/video/7722206985604631823", h:"1599万"},
+    {t:"哈弗H6玩涮冰锅出不来了找个代驾来开 #长春第一大冰锅 #长城车主 #代驾小哥", u:"https://www.douyin.com/video/7722215993980062971", h:"1574万"},
+    {t:"2027羊年福字来啦！简单又好看，适合带孩子一起画。#新年福字 #羊年福字 #写福字", u:"https://www.douyin.com/video/7722043819403179961", h:"1557万"},
+    {t:"建议全国普及这个油泼汤圆…", u:"https://www.douyin.com/video/7722436280496696911", h:"1436万"}
   ]},
   { name:"哔哩哔哩全站日榜", color:"#fb7299", icon:"B", src:"https://www.bilibili.com/v/popular/rank/all", rows:[
-    {t:"2027春晚小品《心病》- 烂梗篇", u:"https://www.bilibili.com/video/BV1ZfSszkEgj", h:"47.3万"},
-    {t:"沈腾·斯内普与魁地奇比赛", u:"https://www.bilibili.com/video/BV1UnSxztE3B", h:"50.8万"},
-    {t:"宿傩！我从地狱回来了！咒术回战真结局漏出【年度动画巡礼】", u:"https://www.bilibili.com/video/BV1cSUDzQEVo", h:"124.5万"},
-    {t:"【纪录片】人生一串 第四季 08 扬名立万", u:"https://www.bilibili.com/video/BV1VEUUzNERo", h:"105.0万"},
-    {t:"《阴阳师》×魔卡少女樱第二弹丨联动PV：倚梦飞行", u:"https://www.bilibili.com/video/BV14kUrzvEGp", h:"123.7万"},
-    {t:"这个技艺不能失手，会它的只剩一个70岁老人", u:"https://www.bilibili.com/video/BV1uiSszbEDo", h:"63.5万"},
-    {t:"搞政变为什么不能砍预算？【奇葩小国54】", u:"https://www.bilibili.com/video/BV1cmUUzLEoY", h:"140.0万"},
-    {t:"「玲珑心愿」特别纪念PV", u:"https://www.bilibili.com/video/BV11fUSzdEDQ", h:"194.6万"},
-    {t:"《猫咪代码开源》", u:"https://www.bilibili.com/video/BV1ZfUDzyEtU", h:"313.2万"},
-    {t:"【独家】《第一序列 第二季》第3集 必须有人牺牲【12月国创】", u:"https://www.bilibili.com/video/BV1bgUSz8Ei6", h:"53.1万"}
+    {t:"沈腾·斯内普与魁地奇比赛", u:"https://www.bilibili.com/video/BV1UnSxztE3B", h:"211.4万"},
+    {t:"鬼畜导演的拍摄日常", u:"https://www.bilibili.com/video/BV1uzUXzTEcx", h:"43.0万"},
+    {t:"2027春晚小品《心病》- 烂梗篇", u:"https://www.bilibili.com/video/BV1ZfSszkEgj", h:"138.0万"},
+    {t:"【独家】《镇魂街 第五季》第4集 西楚霸王【12月国创】", u:"https://www.bilibili.com/video/BV1p5SbzFEJP", h:"40.6万"},
+    {t:"【王昭君-梦江南】皮肤PV上线，邀请林俊杰为皮肤创作特别版《江南》！", u:"https://www.bilibili.com/video/BV11tStzhEpv", h:"59.9万"},
+    {t:"宿傩！我从地狱回来了！咒术回战真结局漏出【年度动画巡礼】", u:"https://www.bilibili.com/video/BV1cSUDzQEVo", h:"209.9万"},
+    {t:"树 ？！", u:"https://www.bilibili.com/video/BV1ayUSzKE1b", h:"77.7万"},
+    {t:"也就是说...", u:"https://www.bilibili.com/video/BV1DgSWz4EEj", h:"75.4万"},
+    {t:"且行丨燕云×袁娅维TIARAY周年曲——看风纵天地间，长歌流云上！", u:"https://www.bilibili.com/video/BV1p6S8zwEHz", h:"42.6万"},
+    {t:"【独家】《第一序列 第二季》第3集 必须有人牺牲【12月国创】", u:"https://www.bilibili.com/video/BV1bgUSz8Ei6", h:"63.9万"}
   ]}
 ]},
 { cat:"科技与AI", items:[
   { name:"36氪24小时热榜", color:"#2e6be6", icon:"36", src:"https://36kr.com/hot-list/catalog", rows:[
-    {t:"8点1氪丨黄仁勋着手规划英伟达接班人；国内机票价格大跳水，部分航班打0.7折；京东上线追觅年终清仓专题页", u:"https://www.36kr.com/p/4125472531452417", h:""},
-    {t:"Anthropic内部AI王国曝光，5万支小队规模超人类10倍，1亿条黑话记录解密", u:"https://www.36kr.com/p/4125417409696264", h:""},
-    {t:"都在押注2027年“智能爆炸”？五个反证揭开AI研发加速的真相", u:"https://www.36kr.com/p/4096239798174213", h:""},
-    {t:"谷歌亲自复盘Gemini上桌之路：拿到大结果我们做对了什么？", u:"https://www.36kr.com/p/4125494039695877", h:""},
-    {t:"我玩了一周的「红果游戏」，有点停不下来了", u:"https://www.36kr.com/p/4125599908106755", h:""},
-    {t:"OpenAI再曝GPT-Ada恐怖实力，代码模拟世界，比AI视频更震撼", u:"https://www.36kr.com/p/4125655567159817", h:""},
+    {t:"谷歌Antigravity，终于支持原生中文了", u:"https://www.36kr.com/p/4126136366961161", h:""},
+    {t:"8点1氪丨宏胜多部门降薪，娃哈哈一员工实发月工资8.61元；追觅确认重返CES；美股全线收涨，Anthropic创上市新高", u:"https://www.36kr.com/p/4126886746905345", h:""},
     {t:"300页报告揪出Claude智能体作弊、藏证据、瞒天过海，Anthropic回应", u:"https://www.36kr.com/p/4125738043707908", h:""},
-    {t:"消失的500万单外卖", u:"https://www.36kr.com/p/4125553061204745", h:""}
+    {t:"京东抄底「救追觅」，价格50亿", u:"https://www.36kr.com/p/4124877276877568", h:""},
+    {t:"大厂集体关停Agent：AI智能体开始淘汰赛", u:"https://www.36kr.com/p/4126520917091072", h:""},
+    {t:"吴永辉离职，字节会迎来一场谷歌式逆袭吗？", u:"https://www.36kr.com/p/4127023044862465", h:""},
+    {t:"OpenAI七大神秘模型连夜曝光，17个AI办浪漫中式婚礼，还生了个女儿", u:"https://www.36kr.com/p/4126875385387529", h:""},
+    {t:"我不再养虾了，因为所有 AI 都越来越像龙虾了", u:"https://www.36kr.com/p/4126119758565890", h:""}
   ]},
   { name:"果壳科学人", color:"#137752", icon:"果", src:"https://www.guokr.com/", rows:[
+    {t:"能把花卖成“大白菜”的，只有云南了", u:"https://www.guokr.com/article/470985/", h:""},
+    {t:"分娩镇痛全面纳入医保：60多年前就在研究，为啥普及这么慢？", u:"https://www.guokr.com/article/470984/", h:""},
+    {t:"姬十三 | 面向未来产业的科普，进入科技创新“第一公里”", u:"https://www.guokr.com/article/470982/", h:""},
+    {t:"OpenAI让17个AI去工作，结果它们办集体婚礼、接吻44次，还有了个女儿", u:"https://www.guokr.com/article/470981/", h:""},
     {t:"超级水果还是“水果刺客”，我自有分辨", u:"https://www.guokr.com/article/470980/", h:""},
     {t:"让不让修中国的343台光刻机，在等特朗普签字", u:"https://www.guokr.com/article/470977/", h:""},
     {t:"爱鸟人狂喜，新版欧元纸币的主角是六只鸟！", u:"https://www.guokr.com/article/470971/", h:""},
     {t:"刚刚，星舰一二级全部回收，人类航天正式告别“一次性时代”！", u:"https://www.guokr.com/article/470968/", h:""},
     {t:"不产玉的揭阳，凭什么赢得“天下玉，揭阳工”的美誉？", u:"https://www.guokr.com/article/470967/", h:""},
-    {t:"孩子半夜哭，当爹的是真听不见吗？", u:"https://www.guokr.com/article/470963/", h:""},
-    {t:"马斯克活该被骂！训练AI产生的污染，连卫星都看到了", u:"https://www.guokr.com/article/470962/", h:""},
-    {t:"核灾难40年后，切尔诺贝利的青蛙加速进化出了新皮肤", u:"https://www.guokr.com/article/470957/", h:""},
-    {t:"二战时期，160万吨军火被沉入海底，如今已经枝繁叶茂", u:"https://www.guokr.com/article/470952/", h:""},
-    {t:"一夜之间阳台上被偷走了12个衣架，为什么小偷有这种癖好？", u:"https://www.guokr.com/article/470951/", h:""}
+    {t:"孩子半夜哭，当爹的是真听不见吗？", u:"https://www.guokr.com/article/470963/", h:""}
   ]}
 ]},
 { cat:"医药健康", items:[
@@ -218,13 +218,13 @@ const DATA = [
     {t:"直接在人体内改写DNA，基因编辑迎来两项重大突破", u:"https://www.yxj.org.cn/detailPage?articleId=514091", h:""},
     {t:"开源多模态心理大模型，灵溪人工智能与精神健康大会在沪举办", u:"https://www.yxj.org.cn/detailPage?articleId=514090", h:""},
     {t:"国产创新药再迎突破：怡培长效生长激素精准治疗方案登上国际权威期刊", u:"https://www.yxj.org.cn/detailPage?articleId=514088", h:""},
+    {t:"唐雪梅教授专访：双靶点生物制剂在cSLE与难治性JIA中的应用探索", u:"https://www.yxj.org.cn/detailPage?articleId=514071", h:""},
     {t:"渐冻症七年，蔡磊：痛苦真实存在，战斗不会停止丨面孔", u:"https://www.yxj.org.cn/detailPage?articleId=514043", h:""},
-    {t:"香港儿童医院医疗事故，儿童深切治疗部留医3岁女童被喂错配方奶", u:"https://www.yxj.org.cn/detailPage?articleId=514031", h:""},
+    {t:"重度支气管肺发育不良，如何顺利脱机？", u:"https://www.yxj.org.cn/detailPage?articleId=514044", h:""},
     {t:"甘肃白银一医院党委委员被查！", u:"https://www.yxj.org.cn/detailPage?articleId=439980", h:""},
     {t:"日本启动全球首例牙齿再生药物临床试验，吃药就能长出新牙？", u:"https://www.yxj.org.cn/detailPage?articleId=439978", h:""},
     {t:"儿童急性鼻窦炎选择头孢克肟还是头孢地尼？为什么？", u:"https://www.yxj.org.cn/detailPage?articleId=439490", h:""},
-    {t:"铜绿假单胞菌下呼吸道感染如何经验治疗？2表总结！", u:"https://www.yxj.org.cn/detailPage?articleId=439489", h:""},
-    {t:"大腿红斑伴丘疹、脓疱，和\"流浪\"有关吗？", u:"https://www.yxj.org.cn/detailPage?articleId=439577", h:""}
+    {t:"铜绿假单胞菌下呼吸道感染如何经验治疗？2表总结！", u:"https://www.yxj.org.cn/detailPage?articleId=439489", h:""}
   ]}
 ]}
 ];
