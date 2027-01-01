@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今日热榜快览</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2435'/%3E%3Cpath d='M9 20c3 2 11 2 14 0M11 15c2 1.5 8 1.5 10 0M13 10c1.5 1 5 1 6.5 0' stroke='%23f59e0b' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#1d2435; --sub:#5b6472; --line:#e6e8ee;
+  --blue:#2563eb; --purple:#7c3aed; --green:#059669; --orange:#ea580c; --red:#e6162d;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.5}
+.wrap{max-width:1320px;margin:0 auto;padding:0 16px 40px}
+
+/* 头部 */
+header{background:var(--ink);color:#fff;padding:14px 0 12px}
+.hd-inner{max-width:1320px;margin:0 auto;padding:0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+h1{font-size:19px;font-weight:800}
+h1 .dot{color:#f59e0b}
+.tag{font-size:11px;background:rgba(255,255,255,.14);padding:2px 9px;border-radius:12px}
+.meta{font-size:11.5px;color:rgba(255,255,255,.72)}
+.meta b{color:#fff}
+
+/* 导航 */
+nav{position:sticky;top:0;z-index:50;background:rgba(246,247,249,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:7px 0}
+.nav-inner{max-width:1320px;margin:0 auto;padding:0 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.nav-btn{border:1px solid var(--line);background:#fff;color:var(--sub);padding:4px 13px;border-radius:15px;font-size:12px;cursor:pointer;font-family:inherit;font-weight:500}
+.nav-btn.active{color:#fff;border-color:transparent}
+.nav-btn[data-cat=""].active{background:#1d2435}
+.nav-btn[data-cat="全网热搜"].active{background:var(--blue)}
+.nav-btn[data-cat="视频热榜"].active{background:var(--red)}
+.nav-btn[data-cat="公众号热文"].active{background:#059669}
+.nav-btn[data-cat="科技与AI"].active{background:var(--purple)}
+.nav-btn[data-cat="医药健康"].active{background:#0e8f6a}
+.nav-btn[data-cat="技术社区"].active{background:var(--orange)}
+.nav-note{margin-left:auto;font-size:11px;color:var(--sub)}
+
+/* 分类区 */
+.cat-block{margin-top:18px}
+.cat-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.cat-bar{width:4px;height:16px;border-radius:2px}
+.cat-name{font-size:16px;font-weight:800}
+.cat-count{font-size:11px;color:var(--sub)}
+.cat-blue .cat-bar{background:var(--blue)}
+.cat-red .cat-bar{background:var(--red)}
+.cat-green .cat-bar{background:#059669}
+.cat-purple .cat-bar{background:var(--purple)}
+.cat-teal .cat-bar{background:#0e8f6a}
+.cat-orange .cat-bar{background:var(--orange)}
+
+/* 来源卡片 - 紧凑 */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid.cols-2{grid-template-columns:repeat(2,1fr)}
+.grid.cols-1{grid-template-columns:1fr}
+.src-card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.src-head{display:flex;align-items:center;gap:7px;padding:8px 12px 7px;border-bottom:1px solid var(--line)}
+.src-ico{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex:none}
+.src-name{font-size:13.5px;font-weight:700}
+.src-link{margin-left:auto;font-size:11px;color:var(--sub);text-decoration:none;background:#eef1f7;border-radius:4px;padding:1px 6px;flex:none}
+.src-link:hover{color:#2563eb;background:#e3e8f3}
+.row{display:flex;gap:8px;padding:6px 12px;border-bottom:1px solid #f0f1f5;align-items:flex-start}
+.row:last-child{border-bottom:none}
+.row:hover{background:#fafbfc}
+.rk{flex:none;width:18px;height:18px;border-radius:5px;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#fff;margin-top:2px}
+.rk-1{background:#f59e0b}.rk-2{background:#94a3b8}.rk-3{background:#c97b4a}.rk-n{background:#e3e7ef;color:#5b6472}
+.rk-body{flex:1;min-width:0}
+.rk-top{display:flex;align-items:flex-start;gap:6px}
+.rk-title{font-size:13px;font-weight:400;line-height:1.4;cursor:pointer;word-break:break-word;color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+.rk-title:hover{color:#2563eb;text-decoration:underline}
+.rk-heat{flex:none;font-size:10.5px;color:var(--sub);white-space:nowrap;background:#eef1f7;border-radius:4px;padding:0 5px}
+
+/* 历史数据 */
+.hist-bar{display:flex;align-items:center;gap:14px;margin-top:22px;padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+.hist-tag{flex:none;color:var(--sub)}
+.hist-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hist-link{color:var(--sub);text-decoration:none;padding:2px 10px;border:1px solid var(--line);border-radius:12px;white-space:nowrap}
+.hist-link:hover{color:#2563eb;border-color:#2563eb}
+.hist-link.cur{color:#fff;background:#2563eb;border-color:#2563eb}
+/* 脚注 */
+footer{margin-top:24px;padding:14px 16px 0;border-top:1px solid var(--line);font-size:11px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+.to-top{margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--sub);padding:4px 12px;border-radius:14px;font-size:11px;cursor:pointer;font-family:inherit}
+.to-top:hover{color:var(--ink)}
+
+@media (max-width:1080px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd-inner">
+    <h1>今日热榜<span class="dot">快览</span></h1>
+    <span class="tag">AI 摘要</span>
+    <span class="meta">抓取 <b id="fetch-time">--</b> · 9 源 · 每日 15:00 更新</span>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner" id="nav"></div>
+</nav>
+
+<main class="wrap" id="app"></main>
+
+<div class="hist-bar"><span class="hist-tag">历史数据</span><div class="hist-links"><a class="hist-link" href="history/2026-12-19.html">2026-12-19</a><a class="hist-link" href="history/2026-12-20.html">2026-12-20</a><a class="hist-link" href="history/2026-12-21.html">2026-12-21</a><a class="hist-link" href="history/2026-12-22.html">2026-12-22</a><a class="hist-link" href="history/2026-12-23.html">2026-12-23</a><a class="hist-link" href="history/2026-12-24.html">2026-12-24</a><a class="hist-link" href="history/2026-12-25.html">2026-12-25</a><a class="hist-link" href="history/2026-12-26.html">2026-12-26</a><a class="hist-link" href="history/2026-12-27.html">2026-12-27</a><a class="hist-link" href="history/2026-12-28.html">2026-12-28</a><a class="hist-link" href="history/2026-12-29.html">2026-12-29</a><a class="hist-link" href="history/2026-12-30.html">2026-12-30</a><a class="hist-link" href="history/2026-12-31.html">2026-12-31</a><a class="hist-link" href="history/2027-01-01.html">2027-01-01</a><a class="hist-link" href="history/2027-01-02.html" class="hist-link cur"">2027-01-02</a></div></div>
+<footer>
+  <span>数据来自各平台公开榜单，版权归原平台所有；点击标题可在新标签页打开原文，仅供参考。</span>
+  <button class="to-top" id="to-top">回到顶部</button>
+</footer>
+
+<script>
+const FETCH_TIME = "2027-01-02 05:08";
+
+const DATA = [
+{ cat:"全网热搜", items:[
+  { name:"微博热搜", color:"#e6162d", icon:"微", src:"https://s.weibo.com/top/summary", rows:[
+    {t:"跟着习近平总书记奔赴2027", u:"https://s.weibo.com/weibo?q=%E8%B7%9F%E7%9D%80%E4%B9%A0%E8%BF%91%E5%B9%B3%E6%80%BB%E4%B9%A6%E8%AE%B0%E5%A5%94%E8%B5%B42027", h:""},
+    {t:"3.5亿台iPhone或面临威胁", u:"https://s.weibo.com/weibo?q=3.5%E4%BA%BF%E5%8F%B0iPhone%E6%88%96%E9%9D%A2%E4%B8%B4%E5%A8%81%E8%83%81", h:"13.0万"},
+    {t:"皮卡晨50万年薪入职新景区", u:"https://s.weibo.com/weibo?q=%E7%9A%AE%E5%8D%A1%E6%99%A850%E4%B8%87%E5%B9%B4%E8%96%AA%E5%85%A5%E8%81%8C%E6%96%B0%E6%99%AF%E5%8C%BA", h:"6.2万"},
+    {t:"足迹2026", u:"https://s.weibo.com/weibo?q=%E8%B6%B3%E8%BF%B92026", h:"5.8万"},
+    {t:"贾玲隔两三天才回刘德华微信", u:"https://s.weibo.com/weibo?q=%E8%B4%BE%E7%8E%B2%E9%9A%94%E4%B8%A4%E4%B8%89%E5%A4%A9%E6%89%8D%E5%9B%9E%E5%88%98%E5%BE%B7%E5%8D%8E%E5%BE%AE%E4%BF%A1", h:"5.8万"},
+    {t:"睡觉并非越早越好", u:"https://s.weibo.com/weibo?q=%E7%9D%A1%E8%A7%89%E5%B9%B6%E9%9D%9E%E8%B6%8A%E6%97%A9%E8%B6%8A%E5%A5%BD", h:"5.8万"},
+    {t:"张一山方声明", u:"https://s.weibo.com/weibo?q=%E5%BC%A0%E4%B8%80%E5%B1%B1%E6%96%B9%E5%A3%B0%E6%98%8E", h:"5.8万"},
+    {t:"129万抗癌针纳入医保后患者自付10万", u:"https://s.weibo.com/weibo?q=129%E4%B8%87%E6%8A%97%E7%99%8C%E9%92%88%E7%BA%B3%E5%85%A5%E5%8C%BB%E4%BF%9D%E5%90%8E%E6%82%A3%E8%80%85%E8%87%AA%E4%BB%9810%E4%B8%87", h:"5.8万"},
+    {t:"复仇者联盟5泄露", u:"https://s.weibo.com/weibo?q=%E5%A4%8D%E4%BB%87%E8%80%85%E8%81%94%E7%9B%9F5%E6%B3%84%E9%9C%B2", h:"5.8万"},
+    {t:"活明白的人开始松弛过年了", u:"https://s.weibo.com/weibo?q=%E6%B4%BB%E6%98%8E%E7%99%BD%E7%9A%84%E4%BA%BA%E5%BC%80%E5%A7%8B%E6%9D%BE%E5%BC%9B%E8%BF%87%E5%B9%B4%E4%BA%86", h:"5.8万"}
+  ]},
+  { name:"知乎热榜", color:"#0f6fea", icon:"知", src:"https://www.zhihu.com/hot", rows:[
+    {t:"听完国家主席习近平发表的二〇二七年新年贺词，你有怎样的感触？对于自己的二〇二七年有什么期待？", u:"https://www.zhihu.com/question/2122045653853409331", h:"1103 万热度"},
+    {t:"给 2027 年的自己，定一个「踮踮脚就够得着」的小目标，你会选什么？", u:"https://www.zhihu.com/question/2121290747702014849", h:"626 万热度"},
+    {t:"古代糖那么贵，冰糖葫芦真的是街头美食吗？", u:"https://www.zhihu.com/question/449213329", h:"403 万热度"},
+    {t:"进价 381 元的羽绒服胖东来仅售 399 元，这种薄利定价模式值得其他零售品牌参考吗？", u:"https://www.zhihu.com/question/2120554339207073927", h:"190 万热度"},
+    {t:"智元发布超拟人机器人，定位「全球首个具身偶像」，全身自由度突破 100，如何评价这一新品？", u:"https://www.zhihu.com/question/2121268018382628385", h:"170 万热度"},
+    {t:"2026 年，你有哪些开智时刻，获得了怎样的「大结果」？", u:"https://www.zhihu.com/question/2119180341357442103", h:"149 万热度"},
+    {t:"怎么看待 Anthropic 跨年道歉，Claude 把用户聊天发给第三方长达两年半，企业版也未能幸免？", u:"https://www.zhihu.com/question/2122456834690832045", h:"128 万热度"},
+    {t:"比亚迪 2026 年销量 460.57 万压线超过去年，如何看待这一成绩？", u:"https://www.zhihu.com/question/2122391027189400041", h:"126 万热度"},
+    {t:"为什么「一看就是 AI 写的」就能让人失去阅读兴趣？大家究竟在嫌弃什么？", u:"https://www.zhihu.com/question/2118652093133354391", h:"125 万热度"},
+    {t:"为什么很多真品瓷器上印有“大明康熙年制“？", u:"https://www.zhihu.com/question/2111840311697790693", h:"124 万热度"}
+  ]},
+  { name:"今日头条热榜", color:"#e82d2d", icon:"头", src:"https://www.toutiao.com/trending/", rows:[
+    {t:"中国最高薪本科专业已易主", u:"https://www.toutiao.com/trending/7724208309066023462/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%2215%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227724208309066023462%22%2C%22hot_board_impr_id%22%3A%22202701020507583DD70AFA660AFE944431%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%AD%E5%9B%BD%E6%9C%80%E9%AB%98%E8%96%AA%E6%9C%AC%E7%A7%91%E4%B8%93%E4%B8%9A%E5%B7%B2%E6%98%93%E4%B8%BB%22%7D&rank=&style_id=40132&topic_id=7724208309066023462", h:"1299.4万"},
+    {t:"哈梅内伊遇害更多内幕披露 亲信被查", u:"https://www.toutiao.com/trending/7725280914133008410/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%222%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227725280914133008410%22%2C%22hot_board_impr_id%22%3A%22202701020507583DD70AFA660AFE944431%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%93%88%E6%A2%85%E5%86%85%E4%BC%8A%E9%81%87%E5%AE%B3%E6%9B%B4%E5%A4%9A%E5%86%85%E5%B9%95%E6%8A%AB%E9%9C%B2+%E4%BA%B2%E4%BF%A1%E8%A2%AB%E6%9F%A5%22%7D&rank=&style_id=40132&topic_id=7725280914133008410", h:"1175.7万"},
+    {t:"满怀热爱期许 追逐荣光梦想", u:"https://www.toutiao.com/article/7725513008860660224", h:"1063.8万"},
+    {t:"126岁长寿奶奶作息表", u:"https://www.toutiao.com/trending/7725733562629177865/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227725733562629177865%22%2C%22hot_board_impr_id%22%3A%22202701020507583DD70AFA660AFE944431%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22126%E5%B2%81%E9%95%BF%E5%AF%BF%E5%A5%B6%E5%A5%B6%E4%BD%9C%E6%81%AF%E8%A1%A8%22%7D&rank=&style_id=40132&topic_id=7725733562629177865", h:"962.6万"},
+    {t:"微信官宣新功能", u:"https://www.toutiao.com/trending/7725618249924575795/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%226%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227725618249924575795%22%2C%22hot_board_impr_id%22%3A%22202701020507583DD70AFA660AFE944431%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%BE%AE%E4%BF%A1%E5%AE%98%E5%AE%A3%E6%96%B0%E5%8A%9F%E8%83%BD%22%7D&rank=&style_id=40132&topic_id=7725618249924575795", h:"871.0万"},
+    {t:"跨年晚会纯AI零真人", u:"https://www.toutiao.com/trending/7725476269525303336/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227725476269525303336%22%2C%22hot_board_impr_id%22%3A%22202701020507583DD70AFA660AFE944431%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E8%B7%A8%E5%B9%B4%E6%99%9A%E4%BC%9A%E7%BA%AFAI%E9%9B%B6%E7%9C%9F%E4%BA%BA%22%7D&rank=&style_id=40132&topic_id=7725476269525303336", h:"788.1万"},
+    {t:"国足终于不是养老院了", u:"https://www.toutiao.com/trending/7725446201822756905/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%221%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227725446201822756905%22%2C%22hot_board_impr_id%22%3A%22202701020507583DD70AFA660AFE944431%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E5%9B%BD%E8%B6%B3%E7%BB%88%E4%BA%8E%E4%B8%8D%E6%98%AF%E5%85%BB%E8%80%81%E9%99%A2%E4%BA%86%22%7D&rank=&style_id=40132&topic_id=7725446201822756905", h:"713.1万"},
+    {t:"高铁G改T对限高人员有何影响", u:"https://www.toutiao.com/trending/7722808382793433609/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%229%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227722808382793433609%22%2C%22hot_board_impr_id%22%3A%22202701020507583DD70AFA660AFE944431%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E9%AB%98%E9%93%81G%E6%94%B9T%E5%AF%B9%E9%99%90%E9%AB%98%E4%BA%BA%E5%91%98%E6%9C%89%E4%BD%95%E5%BD%B1%E5%93%8D%22%7D&rank=&style_id=40132&topic_id=7722808382793433609", h:"645.2万"},
+    {t:"罗振宇跨年演讲又带货了", u:"https://www.toutiao.com/trending/7725763002008224282/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%220%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227725763002008224282%22%2C%22hot_board_impr_id%22%3A%22202701020507583DD70AFA660AFE944431%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E7%BD%97%E6%8C%AF%E5%AE%87%E8%B7%A8%E5%B9%B4%E6%BC%94%E8%AE%B2%E5%8F%88%E5%B8%A6%E8%B4%A7%E4%BA%86%22%7D&rank=&style_id=40132&topic_id=7725763002008224282", h:"583.8万"},
+    {t:"专家：美方“弃台”路线越来越清晰", u:"https://www.toutiao.com/trending/7724878206499045402/?category_name=topic_innerflow&event_type=hot_board&log_pb=%7B%22category_name%22%3A%22topic_innerflow%22%2C%22cluster_type%22%3A%223%22%2C%22enter_from%22%3A%22click_category%22%2C%22entrance_hotspot%22%3A%22outside%22%2C%22event_type%22%3A%22hot_board%22%2C%22hot_board_cluster_id%22%3A%227724878206499045402%22%2C%22hot_board_impr_id%22%3A%22202701020507583DD70AFA660AFE944431%22%2C%22jump_page%22%3A%22hot_board_page%22%2C%22location%22%3A%22news_hot_card%22%2C%22page_location%22%3A%22hot_board_page%22%2C%22source%22%3A%22trending_tab%22%2C%22style_id%22%3A%2240132%22%2C%22title%22%3A%22%E4%B8%93%E5%AE%B6%EF%BC%9A%E7%BE%8E%E6%96%B9%E2%80%9C%E5%BC%83%E5%8F%B0%E2%80%9D%E8%B7%AF%E7%BA%BF%E8%B6%8A%E6%9D%A5%E8%B6%8A%E6%B8%85%E6%99%B0%22%7D&rank=&style_id=40132&topic_id=7724878206499045402", h:"528.3万"}
+  ]},
+  { name:"澎湃热榜", color:"#0072bc", icon:"澎", src:"https://www.thepaper.cn/", rows:[
+    {t:"澎湃读报｜用新的奋斗书写新的华章，主要央媒元旦献词一览", u:"https://www.thepaper.cn/newsDetail_forward_34830417", h:""},
+    {t:"个税APP改叫“个人税费”：从“税”到“费”，变的是什么", u:"https://www.thepaper.cn/newsDetail_forward_34809003", h:""},
+    {t:"汽车门把手、辅助驾驶两项强制国标今日实施，对消费者和车企意味着什么？", u:"https://www.thepaper.cn/newsDetail_forward_34821929", h:""},
+    {t:"安徽卫视跨年晚会全员AI？平台制作，主持人演员观众均为AI生成", u:"https://www.thepaper.cn/newsDetail_forward_34833005", h:""},
+    {t:"12306优化候补购票，新增“接受夜间兑现”功能", u:"https://www.thepaper.cn/newsDetail_forward_34832162", h:""},
+    {t:"单粒价格从300元降至62元，一款罕见病药的新年破冰", u:"https://www.thepaper.cn/newsDetail_forward_34786415", h:""},
+    {t:"百万“抗癌针”首进国家医保，上海迎来首批获益患者", u:"https://www.thepaper.cn/newsDetail_forward_34833189", h:""},
+    {t:"蔡磊新年公开信披露近况：连唾液都无法吞咽，除了胜利我们别无选择", u:"https://www.thepaper.cn/newsDetail_forward_34832070", h:""},
+    {t:"推行“无烟世代”，英国今日起禁止向2009年及以后出生者出售香烟", u:"https://www.thepaper.cn/newsDetail_forward_34832897", h:""},
+    {t:"特斯拉第三代人形机器人亮相，晒出3分钟足球单挑实录", u:"https://www.thepaper.cn/newsDetail_forward_34829918", h:""}
+  ]}
+]},
+{ cat:"视频热榜", items:[
+  { name:"抖音总榜", color:"#111", icon:"抖", src:"https://www.douyin.com/hot/", rows:[
+    {t:"完整版视频来了！国家主席习近平发表二〇二七年新年贺词。#2027新年贺词", u:"https://www.douyin.com/video/7725425593835212074", h:"11762万"},
+    {t:"“向大家致以美好的祝福！”跨年之夜，习近平主席温暖而坚定的声音，给予我们信心和力量。#2027新年贺词", u:"https://www.douyin.com/video/7725422226798824704", h:"7286万"},
+    {t:"警方隔空“喊话”在逃嫌疑人：回来自首吧！提醒：主动投案、如实供述，依法可以从轻或减轻处罚！@平安汝州", u:"https://www.douyin.com/video/7725293856865946890", h:"5568万"},
+    {t:"“向大家致以美好的祝福！”跨年之夜，习近平主席温暖而坚定的声音，给予我们信心和力量。#2027新年贺词", u:"https://www.douyin.com/video/7725425658691702079", h:"5340万"},
+    {t:"第一篇章完结：往前走，别回头 #七颗猩猩#七颗猩猩新系列 #小时候留在老家的孩子 #抖音精选app#DOU斯卡2026", u:"https://www.douyin.com/video/7725298994712765363", h:"4352万"},
+    {t:"饭店的寒假工，裁员裁到大动脉！", u:"https://www.douyin.com/video/7725091840726320795", h:"4214万"},
+    {t:"31日晚7时，国家主席习近平将发表二〇二七年新年贺词。关注@央视新闻 ，共同期待！#2027新年贺词", u:"https://www.douyin.com/video/7725054915705376009", h:"4029万"},
+    {t:"习近平：时序流转，岁华新至。我在北京向大家致以美好的祝福！#2027新年贺词 #近镜头", u:"https://www.douyin.com/video/7725423100422049033", h:"3415万"},
+    {t:"习近平：幸福需要大家一起创造和守护。#2027新年贺词", u:"https://www.douyin.com/video/7725423203232976138", h:"2864万"},
+    {t:"习近平：就业就学怎么样、看病就医难不难、养老托育好不好，我一直惦念着。", u:"https://www.douyin.com/video/7725431020903877922", h:"2560万"}
+  ]},
+  { name:"哔哩哔哩全站日榜", color:"#fb7299", icon:"B", src:"https://www.bilibili.com/v/popular/rank/all", rows:[
+    {t:"《真正の信息位》", u:"https://www.bilibili.com/video/BV1w42tzHE9j", h:"93.2万"},
+    {t:"普通人生活存档指南", u:"https://www.bilibili.com/video/BV1ER24zVE2f", h:"129.4万"},
+    {t:"千夏与哲的雪天奔现？？？", u:"https://www.bilibili.com/video/BV1Qt2mzHEiT", h:"110.6万"},
+    {t:"第二篇章：月升 精彩全程回顾【2026最美的夜 bilibili跨年晚会】", u:"https://www.bilibili.com/video/BV1JpUozeEW2", h:"178.9万"},
+    {t:"【4K 60帧】高燃BGM预警！梦龙乐队首登B站跨晚，一首《Believer》点燃跨年夜【2026B站跨年晚会单品】", u:"https://www.bilibili.com/video/BV11v2CzwELh", h:"99.4万"},
+    {t:"我有一个超能力，可以身体互换90秒", u:"https://www.bilibili.com/video/BV1cZ2kz4ErQ", h:"68.9万"},
+    {t:"替法老疼的人，是怎么做出来的？设计思路分享", u:"https://www.bilibili.com/video/BV1Mx2azBEcV", h:"163.7万"},
+    {t:"[大电影]朋友说我的家像后室…", u:"https://www.bilibili.com/video/BV1m52AzpEZ6", h:"114.3万"},
+    {t:"异世界食鉴【海獭篇】", u:"https://www.bilibili.com/video/BV1v12DzqEM1", h:"95.8万"},
+    {t:"【独家】《镇魂街 第五季》第5集 鬼王弑神【12月国创】", u:"https://www.bilibili.com/video/BV1yn2xzmEbX", h:"94.0万"}
+  ]}
+]},
+{ cat:"科技与AI", items:[
+  { name:"36氪24小时热榜", color:"#2e6be6", icon:"36", src:"https://36kr.com/hot-list/catalog", rows:[
+    {t:"Grok出息了！2.9万个 Agent造出曼哈顿，跨年夜杀回第一梯队", u:"https://www.36kr.com/p/4136905972392453", h:""},
+    {t:"OpenAI一夜狂甩55篇论文，打破爱因斯坦宇宙！霍金竟赌输了？", u:"https://www.36kr.com/p/4137097086166792", h:""},
+    {t:"我赚到人生第一桶金的经历", u:"https://www.36kr.com/p/3975542367433219", h:""},
+    {t:"马斯克11天22万张GB300训出Grok 5！跨年夜终结硅谷御三家格局", u:"https://www.36kr.com/p/4136868679673609", h:""},
+    {t:"假肢公司，盯上了机器人的手", u:"https://www.36kr.com/p/4136195816547843", h:""},
+    {t:"年轻人不喝白酒了，为什么劲酒和汾酒反而卖爆了？", u:"https://www.36kr.com/p/4137031374022152", h:""},
+    {t:"年轻人把面包，买成了速冻饺子", u:"https://www.36kr.com/p/4137136617825793", h:""},
+    {t:"跨年大瓜！OpenAI、Anthropic隐私暴雷，Tibo打脸", u:"https://www.36kr.com/p/4137149690160896", h:""}
+  ]},
+  { name:"果壳科学人", color:"#137752", icon:"果", src:"https://www.guokr.com/", rows:[
+    {t:"这种难以描述的臭味，自己闻不到，别人却被熏得受不了……", u:"https://www.guokr.com/article/471026/", h:""},
+    {t:"网友开出蛋中蛋、蓝牙耳机蛋……它们还能吃么？", u:"https://www.guokr.com/article/471018/", h:""},
+    {t:"过年的茶几上，坚果必须坐主座", u:"https://www.guokr.com/article/471017/", h:""},
+    {t:"张馨予吃松子后患上怪病，吃什么都苦？真有这种病啊？", u:"https://www.guokr.com/article/471016/", h:""},
+    {t:"脱下袜子闭上眼，轻碰6个脚趾就预测死亡风险？", u:"https://www.guokr.com/article/471013/", h:""},
+    {t:"肛门的密封性怎么这么好？身体里装着屎，外面居然闻不到！", u:"https://www.guokr.com/article/471009/", h:""},
+    {t:"大水大睡之后，终于轮到大蛋白拯救人生了", u:"https://www.guokr.com/article/471008/", h:""},
+    {t:"我的嘴只能张开两指了，吃寿司都要在盘子里分开才能往嘴里递", u:"https://www.guokr.com/article/471005/", h:""},
+    {t:"大学新生面对的最难问题：4年后，我的专业还能找到工作吗？", u:"https://www.guokr.com/article/470999/", h:""},
+    {t:"南极冰盖突然增重几千亿吨？说好的全球变暖呢？", u:"https://www.guokr.com/article/470998/", h:""}
+  ]}
+]},
+{ cat:"医药健康", items:[
+  { name:"医学界", color:"#0e8f6a", icon:"医", src:"https://www.yxj.org.cn/", rows:[
+    {t:"又一所“医学院”来了，北京高校牵手三甲医院", u:"https://www.yxj.org.cn/detailPage?articleId=514438", h:""},
+    {t:"让每个人都能享受医学进步带来的美好生活丨医学界2027年新年献词", u:"https://www.yxj.org.cn/detailPage?articleId=514413", h:""},
+    {t:"京东方健康助力康定校园眼健康 ——“连心工程” 近视防控进校园活动走进康定中学实验小学", u:"https://www.yxj.org.cn/detailPage?articleId=514407", h:""},
+    {t:"估值5600万！三甲医院妇科人工智能体项目成功转化", u:"https://www.yxj.org.cn/detailPage?articleId=514432", h:""},
+    {t:"2026年，人类制药工业走到了哪里？年度最值得关注的十款创新药物", u:"https://www.yxj.org.cn/detailPage?articleId=514439", h:""},
+    {t:"医工融合与新药研发“双轮驱动”，复旦肿瘤重塑泌尿肿瘤诊疗模式", u:"https://www.yxj.org.cn/detailPage?articleId=514403", h:""},
+    {t:"“肠胃问题”没找到病因，一句话查出致命感染", u:"https://www.yxj.org.cn/detailPage?articleId=514437", h:""},
+    {t:"甘肃白银一医院党委委员被查！", u:"https://www.yxj.org.cn/detailPage?articleId=439980", h:""},
+    {t:"日本启动全球首例牙齿再生药物临床试验，吃药就能长出新牙？", u:"https://www.yxj.org.cn/detailPage?articleId=439978", h:""}
+  ]}
+]}
+];
+
+const catOrder = ["全网热搜","视频热榜","科技与AI","医药健康"];
+const CAT_CLASS = {"全网热搜":"cat-blue","视频热榜":"cat-red","公众号热文":"cat-green","科技与AI":"cat-purple","医药健康":"cat-teal","技术社区":"cat-orange"};
+let activeCat = null;
+
+function rankClass(i){ return i<=3 ? "rk-"+i : "rk-n"; }
+
+function renderNav(){
+  const nav = document.getElementById("nav");
+  let html = `<button class="nav-btn active" data-cat="">全部</button>`;
+  catOrder.forEach(c => { html += `<button class="nav-btn" data-cat="${c}">${c}</button>`; });
+  html += `<span class="nav-note">点分类筛选 · 点标题在新标签页打开原文</span>`;
+  nav.innerHTML = html;
+  nav.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      nav.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCat = btn.dataset.cat;
+      renderApp();
+    });
+  });
+}
+
+function renderApp(){
+  const app = document.getElementById("app");
+  let html = "";
+  DATA.filter(d => !activeCat || d.cat === activeCat).forEach(block => {
+    const total = block.items.reduce((s,x)=>s+x.rows.length,0);
+    html += `<section class="cat-block ${CAT_CLASS[block.cat]}">`;
+    const nc = block.items.length === 4 ? 2 : Math.min(block.items.length, 3);
+    html += `<div class="cat-head"><span class="cat-bar"></span><span class="cat-name">${block.cat}</span><span class="cat-count">${block.items.length} 源 · ${total} 条</span></div><div class="grid cols-${nc}">`;
+    block.items.forEach(src => {
+      html += `<div class="src-card"><div class="src-head"><span class="src-ico" style="background:${src.color}">${src.icon}</span><span class="src-name">${src.name}</span><a class="src-link" href="${src.src}" target="_blank" rel="noopener">来源 ↗</a></div>`;
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      src.rows.forEach((r,i) => {
+        html += `<div class="row"><span class="rk ${rankClass(i+1)}">${i+1}</span><div class="rk-body">`;
+        html += `<div class="rk-top"><a class="rk-title" href="${r.u}" title="${esc(r.t)}" target="_blank" rel="noopener">${r.t}</a>${r.h?`<span class="rk-heat">${r.h}</span>`:""}</div></div></div>`;
+      });
+      html += `</div>`;
+    });
+    html += `</div></section>`;
+  });
+  app.innerHTML = html;
+}
+
+document.getElementById("fetch-time").textContent = FETCH_TIME;
+renderNav();
+renderApp();
+document.getElementById("to-top").addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+</script>
+</body>
+</html>
